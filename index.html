@@ -814,6 +814,13 @@
             <textarea id="new-proj-desc" rows="2" required placeholder="Short project description..." class="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 focus:border-gold focus:outline-none text-white text-sm resize-none"></textarea>
             <button type="submit" id="admin-submit-btn" class="px-6 py-2.5 rounded-full bg-gold hover:bg-gold-champagne text-black text-sm font-bold transition">Publish to Portfolio</button>
           </form>
+          <div class="flex items-center justify-between gap-3 px-1">
+            <span class="text-xs text-gray-400">Saved Projects</span>
+            <button type="button" id="admin-clean-dupes-btn" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-red-500/15 hover:bg-red-600 border border-red-500/40 text-red-300 hover:text-white text-[11px] font-semibold transition">
+              <i class="fa-solid fa-broom"></i>
+              <span>Remove Empty Duplicates</span>
+            </button>
+          </div>
           <div id="admin-projects-list" class="space-y-3"></div>
         </div>
 
@@ -1513,6 +1520,51 @@
         showToast('Could not delete.', 'error');
       }
     };
+
+    // One-click cleanup for repeated empty-image duplicate projects
+    document.getElementById('admin-clean-dupes-btn')?.addEventListener('click', async () => {
+      const byTitle = new Map();
+      for (const p of projects) {
+        const key = (p.title || '').trim().toLowerCase();
+        if (!byTitle.has(key)) byTitle.set(key, []);
+        byTitle.get(key).push(p);
+      }
+
+      const toDelete = [];
+      for (const [, list] of byTitle) {
+        if (list.length <= 1) continue;
+        // Keep items that have an image; delete empty duplicates
+        const withImg = list.filter(x => (x.imageUrl || '').trim().length > 0);
+        const emptyOnes = list.filter(x => !(x.imageUrl || '').trim().length);
+        if (withImg.length > 0) {
+          toDelete.push(...emptyOnes);
+        } else {
+          // If all copies are empty, keep the oldest one and delete extras
+          toDelete.push(...emptyOnes.slice(0, -1));
+        }
+      }
+
+      if (!toDelete.length) {
+        showToast('No empty duplicates found!');
+        return;
+      }
+
+      let removed = 0;
+      for (const dup of toDelete) {
+        try {
+          if (!fallbackMode && db && user) {
+            await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'bk_gold_projects', dup.id));
+          } else {
+            projects = projects.filter(p => p.id !== dup.id);
+          }
+          removed++;
+        } catch (err) {
+          console.error(err);
+        }
+      }
+      if (fallbackMode) renderAll();
+      showToast(`Removed ${removed} empty duplicate(s)!`);
+    });
 
     document.querySelectorAll('.admin-tab-btn').forEach(btn => {
       btn.addEventListener('click', () => {
