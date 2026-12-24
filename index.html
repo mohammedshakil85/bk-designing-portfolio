@@ -1137,6 +1137,7 @@
 
         const safeSubject = encodeURIComponent(m.aiReplySubject || `Regarding your ${m.projectType} inquiry — BK Designing`);
         const safeBody = encodeURIComponent(m.aiReplyBody || '');
+        const gmailHref = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(m.email)}&su=${safeSubject}&body=${safeBody}`;
         const mailtoHref = `mailto:${encodeURIComponent(m.email)}?subject=${safeSubject}&body=${safeBody}`;
 
         return `
@@ -1174,9 +1175,13 @@
               </div>
               <pre class="whitespace-pre-wrap font-sans text-xs text-gray-200 leading-relaxed">${m.aiReplyBody}</pre>
               <div class="flex flex-wrap items-center gap-2 pt-1">
-                <a href="${mailtoHref}" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-gold hover:bg-gold-champagne text-black text-xs font-bold transition">
-                  <i class="fa-regular fa-paper-plane"></i>
-                  <span>Send AI Email</span>
+                <a href="${gmailHref}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-gold hover:bg-gold-champagne text-black text-xs font-bold transition">
+                  <i class="fa-brands fa-google"></i>
+                  <span>Send via Gmail</span>
+                </a>
+                <a href="${mailtoHref}" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-medium transition">
+                  <i class="fa-regular fa-envelope"></i>
+                  <span>Mail App</span>
                 </a>
                 <button type="button" onclick="window.copyAiReply('${m.id}')" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-medium transition">
                   <i class="fa-regular fa-copy"></i>
@@ -1262,9 +1267,9 @@
       renderAdminMessages();
       showToast(decision === 'accepted' ? 'Order accepted! AI reply email drafted.' : 'Order declined! AI reply email drafted.');
 
-      // Open default mail client automatically with the AI-generated reply
-      const mailtoUrl = `mailto:${encodeURIComponent(m.email)}?subject=${encodeURIComponent(aiReplySubject)}&body=${encodeURIComponent(aiReplyBody)}`;
-      window.open(mailtoUrl, '_blank');
+      // Open Gmail Compose directly in a new tab with the AI-generated reply
+      const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(m.email)}&su=${encodeURIComponent(aiReplySubject)}&body=${encodeURIComponent(aiReplyBody)}`;
+      window.open(gmailUrl, '_blank', 'noopener,noreferrer');
     };
 
     window.copyAiReply = (id) => {
