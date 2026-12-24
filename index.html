@@ -510,18 +510,12 @@
           <div class="text-sm font-medium text-neutral-500">
             Who we are
           </div>
-          <!-- Mithran B Founder Portrait Card -->
+          <!-- Mithran B Founder Portrait Card (Clean placeholder — no hardcoded image) -->
           <div class="relative w-full max-w-[260px] rounded-2xl overflow-hidden border-2 border-gold shadow-[0_20px_50px_rgba(0,0,0,0.22)] bg-black group">
-            <img
-              src="assets/WhatsApp Image 2026-12-24 at 9.52.07 AM.jpeg"
-              alt="Mithran B — Founder & Graphic Designer, BK Designing"
-              class="w-full h-[320px] object-cover object-top transition duration-700 group-hover:scale-105"
-              onerror="this.style.display='none'; const fb = this.nextElementSibling; if (fb) { fb.classList.remove('hidden'); fb.classList.add('flex'); }"
-            />
-            <div class="hidden w-full h-[320px] flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-[#171206] to-black text-white">
-              <div class="font-display text-5xl font-bold text-gold-gradient mb-2">M</div>
-              <div class="text-xs font-semibold text-white">Mithran B</div>
-              <div class="mt-2 px-2.5 py-1 rounded-full bg-gold/10 border border-gold/40 text-gold-champagne text-[10px] font-mono break-all">assets/WhatsApp Image 2026-12-24 at 9.52.07 AM.jpeg</div>
+            <div class="w-full h-[320px] flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-[#171206] to-black text-white">
+              <div class="font-display text-6xl font-bold text-gold-gradient mb-3">M</div>
+              <div class="text-sm font-semibold text-white">Mithran B</div>
+              <div class="mt-1 text-[11px] text-gold-champagne/80 uppercase tracking-widest">Portrait Placeholder</div>
             </div>
             <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent p-4">
               <div class="font-display font-bold text-white text-sm">Mithran B</div>
@@ -825,28 +819,28 @@
 
     const INITIAL_PROJECTS = [
       // --- Graphic Design & Branding (10 items) ---
-      { title: "BK Designing — Brand Logo", category: "Branding & Logos", metric: "100%", metricLabel: "Vector Identity", description: "Sharp geometric obsidian and metallic gold monogram emblem engineered as the signature visual identity for BK Designing.", styleKey: "bk-logo", likes: 28, imageUrl: "assets/bk logo_2.jpg" },
-      { title: "M2 Creations — Identity Logo", category: "Branding & Logos", metric: "2026", metricLabel: "Brand Mark", description: "Minimalist bold geometric M² monogram engineered for instant brand recall across digital and print surfaces.", styleKey: "m2-logo", likes: 19, imageUrl: "assets/logo m2_2.jpg" },
-      { title: "Virat Kohli — Dynamic Sports Poster", category: "Posters & Edits", metric: "4K", metricLabel: "Poster Artwork", description: "High-energy crimson atmospheric sports manipulation featuring bold VK typography, dramatic lighting VFX, and crisp depth.", styleKey: "virat", likes: 42, imageUrl: "assets/final virat_2.jpg" },
-      { title: "Dharanya — AI Engineer Banner", category: "Events & Banners", metric: "HD", metricLabel: "LinkedIn Hero", description: "Futuristic cyber-tech LinkedIn banner highlighting Python, RAG, LLMs, FastAPI, and Vector Databases.", styleKey: "dharanya", likes: 16, imageUrl: "assets/KL_2.jpg" },
-      { title: "Human Rights Day 2026 Poster", category: "Events & Banners", metric: "2026", metricLabel: "Institutional Poster", description: "Bold awareness poster created for Sri Shakthi Institute of Engineering and Technology.", styleKey: "human-rights", likes: 21, imageUrl: "assets/000_2.jpg" },
-      { title: "International Day of Peace Poster", category: "Events & Banners", metric: "100%", metricLabel: "Editorial Print", description: "Minimalist typography and olive wreath awareness poster designed for Sri Shakthi Institute.", styleKey: "peace", likes: 14, imageUrl: "assets/peace_2.jpg" },
-      { title: "Vinayagar Chathurthi Special Edit", category: "Posters & Edits", metric: "4K", metricLabel: "Festive Composite", description: "Creative festive Tamil greeting manipulation blending rich traditional palettes with modern digital compositing.", styleKey: "vinayagar", likes: 33, imageUrl: "assets/Document_2.jpg" },
-      { title: "Annual Day Certificate of Recognition", category: "Templates & Certificates", metric: "PRINT", metricLabel: "Gold & Green Layout", description: "Formal recognition certificate template crafted for Media Guild Annual Day honors.", styleKey: "certificate", likes: 12, imageUrl: "assets/annual day certificate_2.jpg" },
-      { title: "Birthday Collage Template", category: "Templates & Certificates", metric: "MULTI", metricLabel: "Scrapbook Grid", description: "Multi-frame birthday greeting collage layout with clean cutout zones and layered paper textures.", styleKey: "birthday", likes: 24, imageUrl: "assets/template 1_2.jpg" },
-      { title: "Editorial News Poster", category: "Posters & Edits", metric: "BOLD", metricLabel: "Journalism Layout", description: "Newspaper-style editorial awareness graphic combining stark typography with high-contrast composition.", styleKey: "editorial", likes: 18, imageUrl: "assets/vf_2.jpg" },
+      { title: "BK Designing — Brand Logo", category: "Branding & Logos", metric: "100%", metricLabel: "Vector Identity", description: "Sharp geometric obsidian and metallic gold monogram emblem engineered as the signature visual identity for BK Designing.", styleKey: "bk-logo", likes: 28, imageUrl: "" },
+      { title: "M2 Creations — Identity Logo", category: "Branding & Logos", metric: "2026", metricLabel: "Brand Mark", description: "Minimalist bold geometric M² monogram engineered for instant brand recall across digital and print surfaces.", styleKey: "m2-logo", likes: 19, imageUrl: "" },
+      { title: "Virat Kohli — Dynamic Sports Poster", category: "Posters & Edits", metric: "4K", metricLabel: "Poster Artwork", description: "High-energy crimson atmospheric sports manipulation featuring bold VK typography, dramatic lighting VFX, and crisp depth.", styleKey: "virat", likes: 42, imageUrl: "" },
+      { title: "Dharanya — AI Engineer Banner", category: "Events & Banners", metric: "HD", metricLabel: "LinkedIn Hero", description: "Futuristic cyber-tech LinkedIn banner highlighting Python, RAG, LLMs, FastAPI, and Vector Databases.", styleKey: "dharanya", likes: 16, imageUrl: "" },
+      { title: "Human Rights Day 2026 Poster", category: "Events & Banners", metric: "2026", metricLabel: "Institutional Poster", description: "Bold awareness poster created for Sri Shakthi Institute of Engineering and Technology.", styleKey: "human-rights", likes: 21, imageUrl: "" },
+      { title: "International Day of Peace Poster", category: "Events & Banners", metric: "100%", metricLabel: "Editorial Print", description: "Minimalist typography and olive wreath awareness poster designed for Sri Shakthi Institute.", styleKey: "peace", likes: 14, imageUrl: "" },
+      { title: "Vinayagar Chathurthi Special Edit", category: "Posters & Edits", metric: "4K", metricLabel: "Festive Composite", description: "Creative festive Tamil greeting manipulation blending rich traditional palettes with modern digital compositing.", styleKey: "vinayagar", likes: 33, imageUrl: "" },
+      { title: "Annual Day Certificate of Recognition", category: "Templates & Certificates", metric: "PRINT", metricLabel: "Gold & Green Layout", description: "Formal recognition certificate template crafted for Media Guild Annual Day honors.", styleKey: "certificate", likes: 12, imageUrl: "" },
+      { title: "Birthday Collage Template", category: "Templates & Certificates", metric: "MULTI", metricLabel: "Scrapbook Grid", description: "Multi-frame birthday greeting collage layout with clean cutout zones and layered paper textures.", styleKey: "birthday", likes: 24, imageUrl: "" },
+      { title: "Editorial News Poster", category: "Posters & Edits", metric: "BOLD", metricLabel: "Journalism Layout", description: "Newspaper-style editorial awareness graphic combining stark typography with high-contrast composition.", styleKey: "editorial", likes: 18, imageUrl: "" },
 
       // --- Handcrafted Art, Embroidery & Miniatures (10 items) ---
-      { title: "Siva & Parkavi — Wedding Embroidery Hoop", category: "Embroidery & Hoop Art", metric: "HAND", metricLabel: "Custom Keepsake", description: "Bespoke bridal embroidery hoop featuring 3D silk drape textures, floral knots, pearl borders, and personalized wedding calligraphy.", styleKey: "custom", likes: 31, imageUrl: "assets/1000185444.jpg" },
-      { title: "Lotus Mirror Mosaic Wall Plate", category: "Wall Art & Decor", metric: "3D", metricLabel: "Lippan Art", description: "Hand-sculpted lotus floral relief on deep teal canvas framed with intricate metallic gold rope and mirror mosaic work.", styleKey: "custom", likes: 22, imageUrl: "assets/1000185432.jpg" },
-      { title: "Ruby Pomegranate Beaded Hoop Art", category: "Embroidery & Hoop Art", metric: "BEAD", metricLabel: "Couture Embroidery", description: "Luxurious hand-embroidered ruby pomegranate hoop featuring cascading crystal bead strands and layered satin stitching.", styleKey: "custom", likes: 29, imageUrl: "assets/1000185440.jpg" },
-      { title: "Radha Krishna Lippan Mirror Plate", category: "Wall Art & Decor", metric: "ART", metricLabel: "Traditional Decor", description: "Vibrant hand-painted Radha Krishna illustration surrounded by lotus petals, golden borders, and reflective mirror accents.", styleKey: "custom", likes: 37, imageUrl: "assets/1000185433.jpg" },
-      { title: "Meditating Buddha Clay Sculpture", category: "Clay & Miniatures", metric: "CLAY", metricLabel: "Hand-Sculpted", description: "Serene miniature meditating Buddha figurine crafted by hand in dark matte clay with fine serene detailing.", styleKey: "custom", likes: 25, imageUrl: "assets/1000185438.jpg" },
-      { title: "Dr. B.R. Ambedkar Ballpoint Portrait", category: "Portraits & Sketches", metric: "INK", metricLabel: "Cross-Hatch Sketch", description: "Expressive multi-color ballpoint pen portrait capturing depth, character, and fine cross-hatching shading.", styleKey: "custom", likes: 44, imageUrl: "assets/1000185415.jpg" },
-      { title: "Vintage Blue Door Relief Wall Art", category: "Wall Art & Decor", metric: "3D", metricLabel: "Miniature Facade", description: "Textured 3D brick-and-vine relief wall art showcasing a handcrafted vintage blue doorway and miniature washbasin.", styleKey: "custom", likes: 27, imageUrl: "assets/1000185437.jpg" },
-      { title: "Indian Sweets Miniature Clay Platter", category: "Clay & Miniatures", metric: "MINI", metricLabel: "Polymer Clay", description: "Hyper-detailed miniature Indian festive sweets platter including ladoo, kaju katli, jalebi, and gulab jamun sculpted in clay.", styleKey: "custom", likes: 39, imageUrl: "assets/1000185435.jpg" },
-      { title: "Hand-Painted Clay Pendant Collection", category: "Clay & Miniatures", metric: "SET", metricLabel: "Artisan Jewelry", description: "Collection of custom hand-molded and painted clay charm necklaces featuring moons, hearts, stars, and minimalist motifs.", styleKey: "custom", likes: 20, imageUrl: "assets/1000185439.jpg" },
-      { title: "Floral Mandala Relief Wall Plate", category: "Wall Art & Decor", metric: "GOLD", metricLabel: "Hand-Painted Plate", description: "Ornate radial mandala relief wall plate finished in metallic gold, pastel blues, and vibrant sculpted botanical motifs.", styleKey: "custom", likes: 26, imageUrl: "assets/1000185443.jpg" }
+      { title: "Siva & Parkavi — Wedding Embroidery Hoop", category: "Embroidery & Hoop Art", metric: "HAND", metricLabel: "Custom Keepsake", description: "Bespoke bridal embroidery hoop featuring 3D silk drape textures, floral knots, pearl borders, and personalized wedding calligraphy.", styleKey: "custom", likes: 31, imageUrl: "" },
+      { title: "Lotus Mirror Mosaic Wall Plate", category: "Wall Art & Decor", metric: "3D", metricLabel: "Lippan Art", description: "Hand-sculpted lotus floral relief on deep teal canvas framed with intricate metallic gold rope and mirror mosaic work.", styleKey: "custom", likes: 22, imageUrl: "" },
+      { title: "Ruby Pomegranate Beaded Hoop Art", category: "Embroidery & Hoop Art", metric: "BEAD", metricLabel: "Couture Embroidery", description: "Luxurious hand-embroidered ruby pomegranate hoop featuring cascading crystal bead strands and layered satin stitching.", styleKey: "custom", likes: 29, imageUrl: "" },
+      { title: "Radha Krishna Lippan Mirror Plate", category: "Wall Art & Decor", metric: "ART", metricLabel: "Traditional Decor", description: "Vibrant hand-painted Radha Krishna illustration surrounded by lotus petals, golden borders, and reflective mirror accents.", styleKey: "custom", likes: 37, imageUrl: "" },
+      { title: "Meditating Buddha Clay Sculpture", category: "Clay & Miniatures", metric: "CLAY", metricLabel: "Hand-Sculpted", description: "Serene miniature meditating Buddha figurine crafted by hand in dark matte clay with fine serene detailing.", styleKey: "custom", likes: 25, imageUrl: "" },
+      { title: "Dr. B.R. Ambedkar Ballpoint Portrait", category: "Portraits & Sketches", metric: "INK", metricLabel: "Cross-Hatch Sketch", description: "Expressive multi-color ballpoint pen portrait capturing depth, character, and fine cross-hatching shading.", styleKey: "custom", likes: 44, imageUrl: "" },
+      { title: "Vintage Blue Door Relief Wall Art", category: "Wall Art & Decor", metric: "3D", metricLabel: "Miniature Facade", description: "Textured 3D brick-and-vine relief wall art showcasing a handcrafted vintage blue doorway and miniature washbasin.", styleKey: "custom", likes: 27, imageUrl: "" },
+      { title: "Indian Sweets Miniature Clay Platter", category: "Clay & Miniatures", metric: "MINI", metricLabel: "Polymer Clay", description: "Hyper-detailed miniature Indian festive sweets platter including ladoo, kaju katli, jalebi, and gulab jamun sculpted in clay.", styleKey: "custom", likes: 39, imageUrl: "" },
+      { title: "Hand-Painted Clay Pendant Collection", category: "Clay & Miniatures", metric: "SET", metricLabel: "Artisan Jewelry", description: "Collection of custom hand-molded and painted clay charm necklaces featuring moons, hearts, stars, and minimalist motifs.", styleKey: "custom", likes: 20, imageUrl: "" },
+      { title: "Floral Mandala Relief Wall Plate", category: "Wall Art & Decor", metric: "GOLD", metricLabel: "Hand-Painted Plate", description: "Ornate radial mandala relief wall plate finished in metallic gold, pastel blues, and vibrant sculpted botanical motifs.", styleKey: "custom", likes: 26, imageUrl: "" }
     ];
 
     function showToast(msg, type = 'success') {
@@ -1605,13 +1599,81 @@
     // --- Three.js Extruded Multi-Dimensional 3D "M" Emblem ---
     function init3DLetterM() {
       const container = document.getElementById('hero-m-canvas');
-      if (!container || typeof THREE === 'undefined') return;
+      if (!container) return;
+
+      let renderer;
+      if (typeof THREE !== 'undefined') {
+        try {
+          const testCanvas = document.createElement('canvas');
+          const gl = testCanvas.getContext('webgl2', { alpha: true, antialias: true })
+            || testCanvas.getContext('webgl', { alpha: true, antialias: true })
+            || testCanvas.getContext('experimental-webgl', { alpha: true, antialias: true });
+          if (gl) {
+            renderer = new THREE.WebGLRenderer({ canvas: testCanvas, context: gl, alpha: true, antialias: true });
+          }
+        } catch (e) {
+          renderer = null;
+        }
+      }
+
+      // Interactive CSS 3D Extruded "M" Fallback (works in previews & browsers without WebGL)
+      if (!renderer) {
+        container.innerHTML = `
+          <div id="css3d-stage" class="relative w-full h-full flex items-center justify-center select-none" style="perspective: 900px;">
+            <div id="css3d-group" class="relative w-48 h-48 flex items-center justify-center" style="transform-style: preserve-3d; transform: rotateX(12deg) rotateY(-20deg);">
+              <!-- Orbiting Gold Gyroscopic Rings -->
+              <div class="absolute w-64 h-64 rounded-full border-2 border-gold/80 shadow-[0_0_24px_rgba(212,175,55,0.45)]" style="transform: rotateX(68deg);"></div>
+              <div class="absolute w-72 h-72 rounded-full border border-gold-champagne/45" style="transform: rotateY(60deg) rotateX(32deg);"></div>
+              <!-- Extruded 3D Layered "M" -->
+              ${Array.from({ length: 12 }, (_, i) => {
+                const z = (i - 5.5) * 3.2;
+                const isFront = i === 11;
+                const isBack = i === 0;
+                const stroke = isFront ? '#FFD700' : (isBack ? '#8C6D1F' : '#D4AF37');
+                const fill = isFront ? '#141006' : '#0b0904';
+                const opacity = isFront ? 1 : (isBack ? 0.65 : 0.45);
+                return `
+                  <svg viewBox="0 0 260 220" class="absolute w-44 h-40 pointer-events-none" style="transform: translateZ(${z}px); opacity: ${opacity}; ${isFront ? 'filter: drop-shadow(0 0 18px rgba(255,215,0,0.55));' : ''}">
+                    <polygon points="30,190 30,30 75,30 130,115 185,30 230,30 230,190 190,190 190,95 130,180 70,95 70,190" fill="${fill}" stroke="${stroke}" stroke-width="${isFront ? 4 : 2.2}" stroke-linejoin="round"/>
+                  </svg>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+        const groupEl = document.getElementById('css3d-group');
+        let dragging = false, prevX = 0, prevY = 0;
+        let rotX = 12, rotY = -20;
+
+        const onDown = (x, y) => { dragging = true; prevX = x; prevY = y; };
+        const onMove = (x, y) => {
+          if (!dragging) return;
+          rotY += (x - prevX) * 0.45;
+          rotX -= (y - prevY) * 0.45;
+          prevX = x; prevY = y;
+        };
+        const onUp = () => { dragging = false; };
+
+        container.addEventListener('mousedown', e => onDown(e.clientX, e.clientY));
+        window.addEventListener('mousemove', e => onMove(e.clientX, e.clientY));
+        window.addEventListener('mouseup', onUp);
+        container.addEventListener('touchstart', e => onDown(e.touches[0].clientX, e.touches[0].clientY), { passive: true });
+        container.addEventListener('touchmove', e => onMove(e.touches[0].clientX, e.touches[0].clientY), { passive: true });
+        container.addEventListener('touchend', onUp);
+
+        function animateCss3D() {
+          requestAnimationFrame(animateCss3D);
+          if (!dragging) rotY += 0.45;
+          if (groupEl) groupEl.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg)`;
+        }
+        animateCss3D();
+        return;
+      }
 
       const scene = new THREE.Scene();
       const camera = new THREE.PerspectiveCamera(42, container.clientWidth / container.clientHeight, 0.1, 100);
       camera.position.z = 7.2;
 
-      const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
       renderer.setSize(container.clientWidth, container.clientHeight);
       renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
       container.appendChild(renderer.domElement);
