@@ -1053,13 +1053,55 @@
     fileInput.addEventListener('change', (e) => {
       const file = e.target.files?.[0];
       if (!file) return;
+      fileStatus.textContent = `Compressing ${file.name}...`;
       const reader = new FileReader();
       reader.onload = (ev) => {
-        const dataUrl = ev.target.result;
-        document.getElementById('new-proj-image').value = dataUrl;
-        previewImg.src = dataUrl;
-        previewImg.classList.remove('hidden');
-        fileStatus.textContent = `Loaded: ${file.name}`;
+        const img = new Image();
+        img.onload = () => {
+          // Resize & compress so base64 stays safely under Firestore's 1 MB document limit
+          const maxDim = 900;
+          let width = img.width;
+          let height = img.height;
+          if (width > maxDim || height > maxDim) {
+            if (width >= height) {
+              height = Math.round((height * maxDim) / width);
+              width = maxDim;
+            } else {
+              width = Math.round((width * maxDim) / height);
+              height = maxDim;
+            }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, width, height);
+
+          let quality = 0.72;
+          let dataUrl = canvas.toDataURL('image/jpeg', quality);
+          if (dataUrl.length > 750000) {
+            quality = 0.55;
+            dataUrl = canvas.toDataURL('image/jpeg', quality);
+          }
+          if (dataUrl.length > 900000) {
+            const smallCanvas = document.createElement('canvas');
+            smallCanvas.width = Math.round(width * 0.7);
+            smallCanvas.height = Math.round(height * 0.7);
+            smallCanvas.getContext('2d').drawImage(canvas, 0, 0, smallCanvas.width, smallCanvas.height);
+            dataUrl = smallCanvas.toDataURL('image/jpeg', 0.55);
+          }
+
+          document.getElementById('new-proj-image').value = dataUrl;
+          previewImg.src = dataUrl;
+          previewImg.classList.remove('hidden');
+          const kb = Math.round((dataUrl.length * 0.75) / 1024);
+          fileStatus.textContent = `Ready: ${file.name} (${kb} KB)`;
+        };
+        img.onerror = () => {
+          showToast('Could not read image file.', 'error');
+          fileStatus.textContent = 'Invalid image file';
+        };
+        img.src = ev.target.result;
       };
       reader.readAsDataURL(file);
     });
