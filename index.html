@@ -1125,16 +1125,163 @@
         box.innerHTML = `<div class="text-center py-8 text-gray-500 text-sm">No inquiries yet.</div>`;
         return;
       }
-      box.innerHTML = messages.map(m => `
-        <div class="p-4 rounded-xl bg-obsidian border border-gold-muted space-y-1.5">
-          <div class="flex flex-wrap justify-between gap-2 text-sm">
-            <strong class="text-white">${m.name} <span class="text-gray-400 font-normal">&lt;${m.email}&gt;</span></strong>
-            <span class="px-2.5 py-0.5 rounded-full bg-gold/15 text-gold-champagne text-[10px]">${m.projectType}</span>
+      box.innerHTML = messages.map(m => {
+        const status = m.status || 'pending';
+        const isAccepted = status === 'accepted';
+        const isDeclined = status === 'declined';
+        const badgeHtml = isAccepted
+          ? `<span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-[10px] font-semibold uppercase tracking-wider"><i class="fa-solid fa-check mr-1"></i>Accepted</span>`
+          : isDeclined
+            ? `<span class="px-2.5 py-0.5 rounded-full bg-red-500/20 border border-red-500/40 text-red-300 text-[10px] font-semibold uppercase tracking-wider"><i class="fa-solid fa-xmark mr-1"></i>Declined</span>`
+            : `<span class="px-2.5 py-0.5 rounded-full bg-white/10 border border-white/20 text-gray-300 text-[10px] font-semibold uppercase tracking-wider">Pending</span>`;
+
+        const safeSubject = encodeURIComponent(m.aiReplySubject || `Regarding your ${m.projectType} inquiry — BK Designing`);
+        const safeBody = encodeURIComponent(m.aiReplyBody || '');
+        const mailtoHref = `mailto:${encodeURIComponent(m.email)}?subject=${safeSubject}&body=${safeBody}`;
+
+        return `
+        <div class="p-4 sm:p-5 rounded-2xl bg-obsidian border border-gold-muted space-y-3 transition ${isAccepted ? 'border-emerald-500/40' : isDeclined ? 'border-red-500/40' : ''}">
+          <div class="flex flex-wrap justify-between items-start gap-2 text-sm">
+            <div>
+              <strong class="text-white">${m.name} <span class="text-gray-400 font-normal">&lt;${m.email}&gt;</span></strong>
+              <div class="flex items-center gap-2 mt-1">
+                <span class="px-2.5 py-0.5 rounded-full bg-gold/15 text-gold-champagne text-[10px]">${m.projectType}</span>
+                ${badgeHtml}
+              </div>
+            </div>
           </div>
-          <p class="text-xs sm:text-sm text-gray-300">${m.message}</p>
+          <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">${m.message}</p>
+
+          <!-- Accept / Decline Order Checkboxes -->
+          <div class="pt-3 border-t border-white/10 flex flex-wrap items-center gap-4">
+            <label class="inline-flex items-center gap-2 cursor-pointer text-xs sm:text-sm font-medium ${isAccepted ? 'text-emerald-300' : 'text-gray-300 hover:text-emerald-300'} transition">
+              <input type="checkbox" ${isAccepted ? 'checked' : ''} onchange="window.handleInquiryDecision('${m.id}', 'accepted', this.checked)" class="w-4 h-4 rounded accent-emerald-500 cursor-pointer" />
+              <span>Accept this order</span>
+            </label>
+            <label class="inline-flex items-center gap-2 cursor-pointer text-xs sm:text-sm font-medium ${isDeclined ? 'text-red-300' : 'text-gray-300 hover:text-red-300'} transition">
+              <input type="checkbox" ${isDeclined ? 'checked' : ''} onchange="window.handleInquiryDecision('${m.id}', 'declined', this.checked)" class="w-4 h-4 rounded accent-red-500 cursor-pointer" />
+              <span>Decline this order</span>
+            </label>
+            <span id="ai-status-${m.id}" class="text-[11px] text-gold-champagne ml-auto hidden"><i class="fa-solid fa-sparkles fa-spin mr-1"></i> Generating AI reply...</span>
+          </div>
+
+          <!-- AI Generated Auto-Reply Notice -->
+          ${m.aiReplyBody ? `
+            <div class="p-3.5 rounded-xl bg-black/60 border border-gold-muted/70 space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-semibold text-gold-champagne uppercase tracking-wider"><i class="fa-solid fa-wand-magic-sparkles mr-1.5"></i>AI Reply Draft</span>
+                <span class="text-[10px] text-gray-400 truncate max-w-[60%]">${m.aiReplySubject || ''}</span>
+              </div>
+              <pre class="whitespace-pre-wrap font-sans text-xs text-gray-200 leading-relaxed">${m.aiReplyBody}</pre>
+              <div class="flex flex-wrap items-center gap-2 pt-1">
+                <a href="${mailtoHref}" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-gold hover:bg-gold-champagne text-black text-xs font-bold transition">
+                  <i class="fa-regular fa-paper-plane"></i>
+                  <span>Send AI Email</span>
+                </a>
+                <button type="button" onclick="window.copyAiReply('${m.id}')" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-medium transition">
+                  <i class="fa-regular fa-copy"></i>
+                  <span>Copy Email</span>
+                </button>
+              </div>
+            </div>
+          ` : ''}
         </div>
-      `).join('');
+      `;
+      }).join('');
     }
+
+    async function generateAiReplyEmail(inquiry, decision) {
+      const apiKey = "";
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+      const isAccept = decision === 'accepted';
+      const systemPrompt = `You are Mithran B, founder of BK Designing (a precision graphic design studio in Coimbatore, India). Write a concise, warm, professional email reply to a client inquiry. Return ONLY the email body text (no subject line, no markdown code blocks). Keep it crisp (4-6 sentences), include a polite greeting, clearly state the decision (${isAccept ? 'ORDER ACCEPTED' : 'ORDER DECLINED'}), reference the project type and client request naturally, and sign off as "Mithran B\\nFounder, BK Designing\\nbalamithran222@gmail.com | +91 78457 85474".`;
+      const userQuery = `Client Name: ${inquiry.name}\nClient Email: ${inquiry.email}\nProject Type: ${inquiry.projectType}\nClient Brief: ${inquiry.message}\nDecision: ${isAccept ? 'Accept this order and ask for any final reference assets/timeline confirmation to start.' : 'Politely decline this order due to current studio capacity while thanking them for reaching out.'}`;
+
+      const payload = {
+        contents: [{ parts: [{ text: userQuery }] }],
+        systemInstruction: { parts: [{ text: systemPrompt }] }
+      };
+
+      const delays = [1000, 2000, 4000];
+      for (let attempt = 0; attempt <= delays.length; attempt++) {
+        try {
+          const response = await fetch(apiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          const result = await response.json();
+          const text = result.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (text) return text.trim();
+          throw new Error('Empty AI response');
+        } catch (err) {
+          if (attempt < delays.length) {
+            await new Promise(r => setTimeout(r, delays[attempt]));
+          } else {
+            return isAccept
+              ? `Hi ${inquiry.name},\n\nThank you for reaching out to BK Designing! I am happy to accept your order for "${inquiry.projectType}". I have reviewed your brief and will get started shortly. Please share any reference files, preferred dimensions, or deadlines on reply so we can kick things off smoothly.\n\nBest regards,\nMithran B\nFounder, BK Designing\nbalamithran222@gmail.com | +91 78457 85474`
+              : `Hi ${inquiry.name},\n\nThank you for contacting BK Designing regarding "${inquiry.projectType}". Due to my current project schedule and capacity, I will have to politely decline this order at the moment. I truly appreciate your interest in my work and would love to collaborate on future projects.\n\nWarm regards,\nMithran B\nFounder, BK Designing\nbalamithran222@gmail.com | +91 78457 85474`;
+          }
+        }
+      }
+    }
+
+    window.handleInquiryDecision = async (id, decision, checked) => {
+      const m = messages.find(x => x.id === id);
+      if (!m) return;
+
+      const statusEl = document.getElementById(`ai-status-${id}`);
+      if (!checked) {
+        const updateData = { status: 'pending', aiReplySubject: '', aiReplyBody: '' };
+        Object.assign(m, updateData);
+        if (!fallbackMode && db && user) {
+          try { await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'bk_gold_inquiries', id), updateData); } catch {}
+        }
+        renderAdminMessages();
+        return;
+      }
+
+      if (statusEl) statusEl.classList.remove('hidden');
+      const aiReplySubject = decision === 'accepted'
+        ? `Order Accepted: ${m.projectType} — BK Designing`
+        : `Update on your ${m.projectType} Inquiry — BK Designing`;
+      const aiReplyBody = await generateAiReplyEmail(m, decision);
+
+      const updateData = { status: decision, aiReplySubject, aiReplyBody, repliedAt: Date.now() };
+      Object.assign(m, updateData);
+
+      if (!fallbackMode && db && user) {
+        try {
+          await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'bk_gold_inquiries', id), updateData);
+        } catch {
+          showToast('Updated locally (check Firestore rules).', 'error');
+        }
+      }
+
+      renderAdminMessages();
+      showToast(decision === 'accepted' ? 'Order accepted! AI reply email drafted.' : 'Order declined! AI reply email drafted.');
+
+      // Open default mail client automatically with the AI-generated reply
+      const mailtoUrl = `mailto:${encodeURIComponent(m.email)}?subject=${encodeURIComponent(aiReplySubject)}&body=${encodeURIComponent(aiReplyBody)}`;
+      window.open(mailtoUrl, '_blank');
+    };
+
+    window.copyAiReply = (id) => {
+      const m = messages.find(x => x.id === id);
+      if (!m || !m.aiReplyBody) return;
+      const ta = document.createElement('textarea');
+      ta.value = `Subject: ${m.aiReplySubject || ''}\n\n${m.aiReplyBody}`;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('AI reply email copied to clipboard!');
+      } catch {
+        showToast('Could not copy email.', 'error');
+      }
+      document.body.removeChild(ta);
+    };
 
     document.getElementById('admin-add-project-form').addEventListener('submit', async (e) => {
       e.preventDefault();
