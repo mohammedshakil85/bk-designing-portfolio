@@ -1001,7 +1001,18 @@
 
     function renderProjects() {
       const container = document.getElementById('projects-list');
-      const filtered = currentFilter === 'All' ? projects : projects.filter(p => p.category === currentFilter);
+      // Hide empty-image duplicates on the public site when a copy with an image exists
+      const titlesWithImage = new Set(
+        projects
+          .filter(p => (p.imageUrl || '').trim().length > 0)
+          .map(p => (p.title || '').trim().toLowerCase())
+      );
+      const cleanList = projects.filter(p => {
+        const hasImg = (p.imageUrl || '').trim().length > 0;
+        const key = (p.title || '').trim().toLowerCase();
+        return hasImg || !titlesWithImage.has(key);
+      });
+      const filtered = currentFilter === 'All' ? cleanList : cleanList.filter(p => p.category === currentFilter);
       container.innerHTML = filtered.map((p, i) => {
         const reversed = i % 2 === 1;
         return `
