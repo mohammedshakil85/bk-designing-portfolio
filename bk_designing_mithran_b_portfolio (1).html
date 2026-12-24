@@ -1,0 +1,1565 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BK Designing — Mithran B | Graphic Designer</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Space Grotesk -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Three.js for 3D Extruded "M" Emblem -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#050505',
+            charcoal: '#0a0a0a',
+            ivory: '#F7F6F2',
+            gold: {
+              DEFAULT: '#D4AF37',
+              bright: '#FFD700',
+              champagne: '#F5D061',
+              amber: '#F5C542',
+              dark: '#8C6D1F',
+              muted: 'rgba(212, 175, 55, 0.22)'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --bg-dark: #050505;
+      --bg-card: #0a0a0a;
+      --gold: #D4AF37;
+      --gold-bright: #FFD700;
+      --gold-champagne: #F5D061;
+      --gold-border: rgba(212, 175, 55, 0.22);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: #f5f5f5;
+      overflow-x: hidden;
+      font-family: 'Inter', sans-serif;
+    }
+
+    /* VFX Overdrive / Gold Wireframe Mode (Key: L) */
+    body.vfx-mode .vfx-border {
+      border-color: rgba(255, 215, 0, 0.65) !important;
+      box-shadow: 0 0 28px rgba(212, 175, 55, 0.28), inset 0 0 18px rgba(212, 175, 55, 0.1) !important;
+    }
+    body.vfx-mode #ambient-grid {
+      opacity: 0.28 !important;
+    }
+
+    /* Subtle Ambient Gold Grid */
+    #ambient-grid {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(212, 175, 55, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(212, 175, 55, 0.08) 1px, transparent 1px);
+      background-size: 72px 72px;
+      opacity: 0.07;
+      z-index: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    /* Ambient Gold Dust Canvas */
+    #dust-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.6;
+    }
+
+    /* Interactive Gold Sparkles Cursor Trail Canvas */
+    #sparkles-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 98;
+    }
+
+    /* Custom Gold Spotlight + Magnetic Ring Cursor */
+    #cursor-glow {
+      position: fixed;
+      width: 440px;
+      height: 440px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(212, 175, 55, 0.14) 0%, rgba(245, 208, 97, 0.04) 40%, transparent 70%);
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      z-index: 2;
+      transition: opacity 0.3s ease;
+    }
+    #cursor-ring {
+      position: fixed;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(245, 208, 97, 0.75);
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      z-index: 99;
+      transition: width 0.2s ease, height 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+    #cursor-ring.expanded {
+      width: 56px;
+      height: 56px;
+      background-color: rgba(212, 175, 55, 0.12);
+      border-color: #FFD700;
+    }
+
+    /* Gold Gradient Text */
+    .text-gold-gradient {
+      background: linear-gradient(135deg, #F5D061 0%, #D4AF37 50%, #B8860B 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Smooth Infinite Marquee */
+    @keyframes marquee {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .animate-marquee {
+      display: flex;
+      width: max-content;
+      animation: marquee 30s linear infinite;
+    }
+    .animate-marquee:hover {
+      animation-play-state: paused;
+    }
+
+    /* Isometric Service Card Hover */
+    .service-card svg path,
+    .service-card svg rect,
+    .service-card svg polygon,
+    .service-card svg circle,
+    .service-card svg line {
+      transition: stroke 0.35s ease, transform 0.35s ease, opacity 0.35s ease;
+    }
+    .service-card:hover svg {
+      transform: translateY(-6px);
+      filter: drop-shadow(0 0 12px rgba(245, 208, 97, 0.45));
+    }
+    .service-card:hover {
+      border-color: rgba(245, 208, 97, 0.65);
+      transform: translateY(-6px);
+    }
+
+    /* Mid-page wireframe M pulse */
+    @keyframes pulseGlow {
+      0%, 100% { filter: drop-shadow(0 0 14px rgba(212, 175, 55, 0.45)); transform: rotate(-2deg) scale(1); }
+      50% { filter: drop-shadow(0 0 36px rgba(255, 215, 0, 0.85)); transform: rotate(2deg) scale(1.04); }
+    }
+    .wireframe-m-anim {
+      animation: pulseGlow 5s ease-in-out infinite;
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.75s ease, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* 3D Hero Container */
+    #hero-m-canvas {
+      cursor: grab;
+    }
+    #hero-m-canvas:active {
+      cursor: grabbing;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #050505; }
+    ::-webkit-scrollbar-thumb { background: #292313; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #D4AF37; }
+  </style>
+</head>
+<body class="bg-obsidian text-gray-100 antialiased selection:bg-gold selection:text-black">
+
+  <!-- Ambient VFX Layers -->
+  <div id="ambient-grid"></div>
+  <canvas id="dust-canvas"></canvas>
+  <canvas id="sparkles-canvas"></canvas>
+  <div id="cursor-glow" class="hidden md:block"></div>
+  <div id="cursor-ring" class="hidden md:block"></div>
+
+  <!-- Floating Keyboard Shortcut Hint Bar -->
+  <div class="hidden lg:flex fixed bottom-5 left-1/2 -translate-x-1/2 z-[80] items-center gap-3 px-4 py-2 rounded-full bg-black/75 border border-gold-muted/80 backdrop-blur-xl text-[10px] text-gray-300 shadow-[0_8px_30px_rgba(0,0,0,0.6)]">
+    <span class="flex items-center gap-1.5"><kbd class="px-1.5 py-0.5 rounded bg-white/10 text-gold-champagne font-mono">1-4</kbd> Jump</span>
+    <span class="text-gold/40">•</span>
+    <span class="flex items-center gap-1.5"><kbd class="px-1.5 py-0.5 rounded bg-white/10 text-gold-champagne font-mono">L</kbd> VFX</span>
+    <span class="text-gold/40">•</span>
+    <span class="flex items-center gap-1.5"><kbd class="px-1.5 py-0.5 rounded bg-white/10 text-gold-champagne font-mono">Esc</kbd> Close</span>
+  </div>
+
+  <!-- Toast Notification Stack -->
+  <div id="toast-container" class="fixed bottom-6 right-6 z-[120] flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- 1. Minimal Top Navigation (format-3.co style) -->
+  <header class="fixed top-0 left-0 right-0 z-50 border-b border-gold-muted/60 bg-obsidian/80 backdrop-blur-xl">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 md:h-20 flex items-center justify-between">
+      <!-- Left: Brand Wordmark -->
+      <a href="#hero" class="magnetic flex items-center gap-3 group">
+        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-gold-champagne via-gold to-gold-dark flex items-center justify-center shadow-[0_0_20px_rgba(212,175,55,0.4)]">
+          <span class="font-display font-bold text-black text-xs tracking-tighter">BK</span>
+        </div>
+        <span class="font-display font-bold tracking-wider text-white text-sm sm:text-base">BK <span class="text-gold-champagne">DESIGNING</span></span>
+      </a>
+
+      <!-- Center Navigation -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-300">
+        <a href="#services" class="magnetic hover:text-gold-champagne transition">What we do</a>
+        <a href="#work" class="magnetic hover:text-gold-champagne transition">Work</a>
+        <a href="#studio" class="magnetic hover:text-gold-champagne transition">Studio</a>
+        <a href="#contact" class="magnetic hover:text-gold-champagne transition">Contact</a>
+      </nav>
+
+      <!-- Right: Pill CTA -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button id="toggle-vfx-btn" title="Toggle Gold VFX Mode (Key: L)" class="magnetic hidden sm:flex items-center gap-1.5 px-3 py-2 rounded-full border border-gold-muted bg-white/5 hover:border-gold text-[11px] text-gold-champagne transition">
+          <i class="fa-solid fa-sparkles"></i>
+          <span>VFX</span>
+          <kbd class="text-[9px] px-1 rounded bg-black/60 text-gray-300">L</kbd>
+        </button>
+        <a href="#contact" class="magnetic px-5 py-2.5 rounded-full bg-white text-black hover:bg-gold-champagne font-semibold text-xs sm:text-sm transition flex items-center gap-2 shadow-lg">
+          <span>Book a call</span>
+          <i class="fa-solid fa-arrow-right text-[11px]"></i>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="relative z-10">
+    <!-- 2. Hero Section: Flanking Headline around 3D Extruded "M" -->
+    <section id="hero" class="relative min-h-screen pt-24 pb-10 flex flex-col justify-between overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full flex-1 flex items-center">
+        <div class="w-full grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+          <!-- Left Flank -->
+          <div class="lg:col-span-4 text-center lg:text-left order-2 lg:order-1">
+            <h1 class="font-display text-4xl sm:text-5xl xl:text-6xl font-medium tracking-tight text-white leading-[1.08]">
+              A different<br class="hidden lg:block" /> kind
+            </h1>
+            <p class="mt-4 text-xs sm:text-sm text-gray-400 max-w-xs mx-auto lg:mx-0">
+              Precision graphic design, dynamic posters & visual identities engineered by <span class="text-gold-champagne font-medium">Mithran B</span>.
+            </p>
+          </div>
+
+          <!-- Center: Interactive Three.js 3D Extruded "M" -->
+          <div class="lg:col-span-4 order-1 lg:order-2 flex flex-col items-center justify-center relative">
+            <div id="hero-m-canvas" class="w-full max-w-[380px] h-[300px] sm:h-[380px] flex items-center justify-center relative">
+              <!-- Three.js injects extruded 3D "M" here -->
+            </div>
+            <div class="px-3 py-1 rounded-full bg-black/70 border border-gold-muted text-[10px] tracking-widest uppercase text-gold-champagne/90 flex items-center gap-1.5 -mt-4">
+              <i class="fa-solid fa-cube"></i> Drag to rotate 3D "M"
+            </div>
+          </div>
+
+          <!-- Right Flank -->
+          <div class="lg:col-span-4 text-center lg:text-right order-3">
+            <h2 class="font-display text-4xl sm:text-5xl xl:text-6xl font-medium tracking-tight text-gold-gradient leading-[1.08]">
+              of visual<br class="hidden lg:block" /> designer
+            </h2>
+            <div class="mt-5 flex flex-wrap justify-center lg:justify-end gap-2 text-[10px] text-gray-400">
+              <kbd class="px-2 py-1 rounded bg-white/5 border border-gold-muted text-gold-champagne">1–4 Jump</kbd>
+              <kbd class="px-2 py-1 rounded bg-white/5 border border-gold-muted text-gold-champagne">L VFX</kbd>
+              <kbd class="px-2 py-1 rounded bg-white/5 border border-gold-muted text-gold-champagne">Esc Close</kbd>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Hero Info Bar -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pt-8 border-t border-white/10">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-6 pb-8">
+          <div class="flex items-center gap-4 text-center md:text-left">
+            <div class="flex text-gold-bright text-xs gap-0.5">
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+            </div>
+            <div class="text-xs sm:text-sm text-gray-300">
+              <strong class="text-white">5.0</strong> on Client Reviews — Mithran B • Graphic Designer
+            </div>
+          </div>
+          <div class="flex items-center gap-8 text-xs sm:text-sm">
+            <div class="flex items-center gap-2"><span id="hero-proj-count" class="font-display font-bold text-white text-lg">20+</span> <span class="text-gray-400">Projects</span></div>
+            <div class="flex items-center gap-2"><span class="font-display font-bold text-white text-lg">8</span> <span class="text-gray-400">Disciplines</span></div>
+            <div class="flex items-center gap-2"><span class="font-display font-bold text-gold-champagne text-lg">100%</span> <span class="text-gray-400">Craft</span></div>
+            <div class="flex items-center gap-2"><span id="hero-likes-count" class="font-display font-bold text-gold-bright text-lg">0</span> <span class="text-gray-400">Likes</span></div>
+          </div>
+        </div>
+
+        <!-- Infinite Tool & Craft Marquee -->
+        <div class="border-t border-white/10 py-5 overflow-hidden select-none">
+          <div class="animate-marquee flex items-center gap-12 font-display text-xs sm:text-sm font-semibold tracking-[0.25em] text-gray-400 uppercase">
+            <span>PHOTOSHOP</span><span class="text-gold">✦</span>
+            <span>ILLUSTRATOR</span><span class="text-gold">✦</span>
+            <span>BRANDING</span><span class="text-gold">✦</span>
+            <span>TYPOGRAPHY</span><span class="text-gold">✦</span>
+            <span>MOTION VFX</span><span class="text-gold">✦</span>
+            <span>PRINT ART</span><span class="text-gold">✦</span>
+            <span>POSTER DESIGN</span><span class="text-gold">✦</span>
+            <span>PHOTOSHOP</span><span class="text-gold">✦</span>
+            <span>ILLUSTRATOR</span><span class="text-gold">✦</span>
+            <span>BRANDING</span><span class="text-gold">✦</span>
+            <span>TYPOGRAPHY</span><span class="text-gold">✦</span>
+            <span>MOTION VFX</span><span class="text-gold">✦</span>
+            <span>PRINT ART</span><span class="text-gold">✦</span>
+            <span>POSTER DESIGN</span><span class="text-gold">✦</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. "What we do" Services Section (format-3.co 2-col intro + 4 wireframe isometric SVG cards) -->
+    <section id="services" class="py-24 md:py-32 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-16 reveal">
+        <div class="lg:col-span-4">
+          <span class="text-sm text-gray-400 font-medium">What we do</span>
+        </div>
+        <div class="lg:col-span-8 space-y-6">
+          <h2 class="font-display text-2xl sm:text-4xl lg:text-[2.65rem] font-medium text-white leading-[1.2] tracking-tight">
+            We bring clarity to bold ideas. Strategy, typography, and <span class="text-gold-gradient">visual craft</span> sit in one room.
+          </h2>
+          <a href="#work" class="magnetic inline-flex items-center gap-3 px-6 py-3 rounded-full border border-gold-muted hover:border-gold-champagne bg-white/5 hover:bg-gold/10 text-sm text-white transition">
+            <span>See all services</span>
+            <i class="fa-solid fa-arrow-right text-gold-champagne text-xs"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- 4 Tall Wireframe Cards with Isometric Gold SVG Illustrations -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- Card 1 -->
+        <div class="service-card vfx-border reveal p-7 rounded-2xl border border-gold-muted bg-charcoal/90 flex flex-col justify-between min-h-[360px] transition duration-300">
+          <div class="py-6 flex justify-center">
+            <svg viewBox="0 0 180 140" class="w-40 h-32 transition-all duration-300">
+              <polygon points="90,15 155,50 90,85 25,50" fill="none" stroke="#D4AF37" stroke-width="1.5"/>
+              <polygon points="90,40 155,75 90,110 25,75" fill="none" stroke="#F5D061" stroke-width="1" stroke-dasharray="4 3"/>
+              <polygon points="90,65 155,100 90,135 25,100" fill="none" stroke="#8C6D1F" stroke-width="1.2"/>
+              <line x1="90" y1="15" x2="90" y2="135" stroke="#D4AF37" stroke-width="1" opacity="0.6"/>
+              <circle cx="90" cy="50" r="6" fill="none" stroke="#FFD700" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <div>
+            <h3 class="font-display text-xl font-bold text-white mb-2">Brand & Logos</h3>
+            <p class="text-gray-400 text-sm leading-relaxed">Sharp geometric monograms and complete visual identity systems built to command attention.</p>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="service-card vfx-border reveal p-7 rounded-2xl border border-gold-muted bg-charcoal/90 flex flex-col justify-between min-h-[360px] transition duration-300">
+          <div class="py-6 flex justify-center">
+            <svg viewBox="0 0 180 140" class="w-40 h-32 transition-all duration-300">
+              <rect x="40" y="18" width="100" height="104" rx="8" fill="none" stroke="#D4AF37" stroke-width="1.5" transform="skewY(-6) translate(0,8)"/>
+              <line x1="55" y1="45" x2="125" y2="38" stroke="#F5D061" stroke-width="2"/>
+              <line x1="55" y1="62" x2="105" y2="57" stroke="#D4AF37" stroke-width="1.2"/>
+              <circle cx="90" cy="88" r="16" fill="none" stroke="#FFD700" stroke-width="1.5"/>
+              <polygon points="86,81 100,88 86,95" fill="#D4AF37" opacity="0.8"/>
+            </svg>
+          </div>
+          <div>
+            <h3 class="font-display text-xl font-bold text-white mb-2">Sports & Posters</h3>
+            <p class="text-gray-400 text-sm leading-relaxed">High-contrast photo manipulations, dramatic lighting VFX, and bold kinetic typography.</p>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="service-card vfx-border reveal p-7 rounded-2xl border border-gold-muted bg-charcoal/90 flex flex-col justify-between min-h-[360px] transition duration-300">
+          <div class="py-6 flex justify-center">
+            <svg viewBox="0 0 180 140" class="w-40 h-32 transition-all duration-300">
+              <rect x="20" y="34" width="140" height="72" rx="6" fill="none" stroke="#D4AF37" stroke-width="1.5"/>
+              <rect x="30" y="44" width="52" height="52" rx="4" fill="none" stroke="#F5D061" stroke-width="1.2" stroke-dasharray="3 3"/>
+              <line x1="94" y1="54" x2="146" y2="54" stroke="#FFD700" stroke-width="1.8"/>
+              <line x1="94" y1="68" x2="136" y2="68" stroke="#D4AF37" stroke-width="1.2"/>
+              <line x1="94" y1="82" x2="122" y2="82" stroke="#8C6D1F" stroke-width="1.2"/>
+            </svg>
+          </div>
+          <div>
+            <h3 class="font-display text-xl font-bold text-white mb-2">Events & Banners</h3>
+            <p class="text-gray-400 text-sm leading-relaxed">Institutional awareness flyers, LinkedIn hero banners, and large-format stage visuals.</p>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="service-card vfx-border reveal p-7 rounded-2xl border border-gold-muted bg-charcoal/90 flex flex-col justify-between min-h-[360px] transition duration-300">
+          <div class="py-6 flex justify-center">
+            <svg viewBox="0 0 180 140" class="w-40 h-32 transition-all duration-300">
+              <rect x="28" y="26" width="124" height="88" rx="6" fill="none" stroke="#D4AF37" stroke-width="1.5"/>
+              <rect x="38" y="36" width="104" height="68" rx="3" fill="none" stroke="#8C6D1F" stroke-width="1"/>
+              <circle cx="90" cy="64" r="14" fill="none" stroke="#FFD700" stroke-width="1.5"/>
+              <path d="M82,76 L76,94 L90,87 L104,94 L98,76" fill="none" stroke="#F5D061" stroke-width="1.2"/>
+            </svg>
+          </div>
+          <div>
+            <h3 class="font-display text-xl font-bold text-white mb-2">Templates & Print</h3>
+            <p class="text-gray-400 text-sm leading-relaxed">Formal recognition certificates, editorial print layouts, and custom collage templates.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Alternating Case Study / Portfolio Showcase (format-3.co rows) -->
+    <section id="work" class="py-20 md:py-28 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 reveal">
+        <div>
+          <span class="text-gold-champagne font-display text-xs uppercase tracking-[0.28em] font-semibold">Selected Work</span>
+          <h2 class="font-display text-3xl sm:text-5xl font-bold text-white mt-2">Featured <span class="text-gold-gradient">Case Studies</span></h2>
+        </div>
+        <div id="filter-tabs" class="flex flex-wrap gap-2">
+          <button data-filter="All" class="filter-btn magnetic active px-4 py-2 rounded-full text-xs font-semibold bg-gold text-black transition">All (20)</button>
+          <button data-filter="Branding & Logos" class="filter-btn magnetic px-4 py-2 rounded-full text-xs font-medium bg-white/5 border border-gold-muted text-gray-300 hover:border-gold transition">Branding & Logos</button>
+          <button data-filter="Posters & Edits" class="filter-btn magnetic px-4 py-2 rounded-full text-xs font-medium bg-white/5 border border-gold-muted text-gray-300 hover:border-gold transition">Posters & Edits</button>
+          <button data-filter="Events & Banners" class="filter-btn magnetic px-4 py-2 rounded-full text-xs font-medium bg-white/5 border border-gold-muted text-gray-300 hover:border-gold transition">Events & Banners</button>
+          <button data-filter="Templates & Certificates" class="filter-btn magnetic px-4 py-2 rounded-full text-xs font-medium bg-white/5 border border-gold-muted text-gray-300 hover:border-gold transition">Templates & Certificates</button>
+          <button data-filter="Embroidery & Hoop Art" class="filter-btn magnetic px-4 py-2 rounded-full text-xs font-medium bg-white/5 border border-gold-muted text-gray-300 hover:border-gold transition">Embroidery & Hoop Art</button>
+          <button data-filter="Wall Art & Decor" class="filter-btn magnetic px-4 py-2 rounded-full text-xs font-medium bg-white/5 border border-gold-muted text-gray-300 hover:border-gold transition">Wall Art & Decor</button>
+          <button data-filter="Clay & Miniatures" class="filter-btn magnetic px-4 py-2 rounded-full text-xs font-medium bg-white/5 border border-gold-muted text-gray-300 hover:border-gold transition">Clay & Miniatures</button>
+          <button data-filter="Portraits & Sketches" class="filter-btn magnetic px-4 py-2 rounded-full text-xs font-medium bg-white/5 border border-gold-muted text-gray-300 hover:border-gold transition">Portraits & Sketches</button>
+        </div>
+      </div>
+
+      <!-- Loading Skeleton -->
+      <div id="projects-loading" class="space-y-8">
+        <div class="h-80 rounded-3xl bg-white/5 animate-pulse border border-gold-muted"></div>
+        <div class="h-80 rounded-3xl bg-white/5 animate-pulse border border-gold-muted"></div>
+      </div>
+
+      <!-- Alternating Case Study Rows Container -->
+      <div id="projects-list" class="space-y-12 md:space-y-16"></div>
+    </section>
+
+    <!-- 5. Mid-Page Wireframe Gold "M" Break -->
+    <section class="py-24 sm:py-32 bg-black border-y border-gold-muted/40 flex flex-col items-center justify-center relative overflow-hidden">
+      <div class="wireframe-m-anim">
+        <svg viewBox="0 0 260 220" class="w-48 sm:w-64 h-40 sm:h-52">
+          <defs>
+            <linearGradient id="goldStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FFD700"/>
+              <stop offset="50%" stop-color="#D4AF37"/>
+              <stop offset="100%" stop-color="#8C6D1F"/>
+            </linearGradient>
+          </defs>
+          <polygon points="30,190 30,30 75,30 130,115 185,30 230,30 230,190 190,190 190,95 130,180 70,95 70,190" fill="none" stroke="url(#goldStroke)" stroke-width="2.5" stroke-linejoin="round"/>
+          <polygon points="44,176 44,44 70,44 130,136 190,44 216,44 216,176" fill="none" stroke="#F5D061" stroke-width="0.8" stroke-dasharray="5 4" opacity="0.7"/>
+        </svg>
+      </div>
+      <p class="font-display text-xs tracking-[0.4em] text-gold-champagne/80 uppercase mt-4">Precision • Passion • Identity</p>
+    </section>
+
+    <!-- 6. Dramatic High-Contrast Off-White "WHO WE ARE" Horizontal Scroll Band -->
+    <section id="studio" class="bg-ivory text-black py-24 md:py-36 overflow-hidden relative">
+      <!-- Giant Scroll-Driven Text -->
+      <div class="relative w-full py-12 select-none">
+        <div id="who-we-are-track" class="flex items-center whitespace-nowrap font-display text-[22vw] sm:text-[18vw] font-bold tracking-tighter leading-none text-black will-change-transform">
+          <span class="px-8">WHO WE ARE</span>
+          <span class="text-gold px-4">•</span>
+          <span class="px-8">BK DESIGNING</span>
+        </div>
+        <!-- Floating Monochrome/Gold Art Cards overlapping the giant text -->
+        <div class="hidden md:block absolute top-4 left-[18%] w-44 h-28 rounded-xl bg-black border border-gold/50 shadow-2xl p-4 flex flex-col justify-between text-white transform -rotate-3">
+          <span class="text-[9px] text-gold-champagne tracking-widest uppercase">Monogram</span>
+          <span class="font-display text-3xl font-bold">BK</span>
+        </div>
+        <div class="hidden md:block absolute bottom-6 right-[22%] w-48 h-32 rounded-xl bg-[#111] border border-gold/50 shadow-2xl p-4 flex flex-col justify-between text-white transform rotate-3">
+          <span class="text-[9px] text-gold-champagne tracking-widest uppercase">Identity</span>
+          <span class="font-display text-2xl font-bold text-gold-gradient">M² Craft</span>
+        </div>
+      </div>
+
+      <!-- 2-Column Editorial Bio below Giant Text -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-4 space-y-5">
+          <div class="text-sm font-medium text-neutral-500">
+            Who we are
+          </div>
+          <!-- Mithran B Founder Portrait Card -->
+          <div class="relative w-full max-w-[260px] rounded-2xl overflow-hidden border-2 border-gold shadow-[0_20px_50px_rgba(0,0,0,0.22)] bg-black group">
+            <img
+              src="assets/WhatsApp Image 2026-12-24 at 9.52.07 AM.jpeg"
+              alt="Mithran B — Founder & Graphic Designer, BK Designing"
+              class="w-full h-[320px] object-cover object-top transition duration-700 group-hover:scale-105"
+              onerror="this.style.display='none'; const fb = this.nextElementSibling; if (fb) { fb.classList.remove('hidden'); fb.classList.add('flex'); }"
+            />
+            <div class="hidden w-full h-[320px] flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-[#171206] to-black text-white">
+              <div class="font-display text-5xl font-bold text-gold-gradient mb-2">M</div>
+              <div class="text-xs font-semibold text-white">Mithran B</div>
+              <div class="mt-2 px-2.5 py-1 rounded-full bg-gold/10 border border-gold/40 text-gold-champagne text-[10px] font-mono break-all">assets/WhatsApp Image 2026-12-24 at 9.52.07 AM.jpeg</div>
+            </div>
+            <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent p-4">
+              <div class="font-display font-bold text-white text-sm">Mithran B</div>
+              <div class="text-[11px] text-gold-champagne tracking-wider uppercase">Founder • BK Designing</div>
+            </div>
+          </div>
+        </div>
+        <div class="lg:col-span-8 space-y-6">
+          <h3 class="font-display text-3xl sm:text-4xl lg:text-5xl font-semibold text-black leading-[1.15] tracking-tight">
+            Every pixel is a decision. Make sure it's the right one.
+          </h3>
+          <p class="text-neutral-700 text-base sm:text-lg leading-relaxed max-w-2xl">
+            I'm <strong>Mithran B</strong>, founder of <strong>BK Designing</strong>. From sharp geometric brand logos and high-impact sports posters to clean institutional graphics, I craft visuals that command immediate attention and elevate brands.
+          </p>
+          <a href="#contact" class="magnetic inline-flex items-center gap-3 px-7 py-3.5 rounded-full bg-black text-white hover:bg-gold hover:text-black font-semibold text-sm transition">
+            <span>Start a project</span>
+            <i class="fa-solid fa-arrow-right text-xs"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Recognition & Skills Grid (Dark 4x2 minimal tiles) -->
+    <section class="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-12 reveal">
+        <span class="text-gold-champagne font-display text-xs uppercase tracking-[0.28em] font-semibold">Craft & Standards</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">Core <span class="text-gold-gradient">Disciplines</span></h2>
+      </div>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div class="vfx-border p-6 rounded-2xl border border-gold-muted bg-charcoal hover:border-gold transition text-center space-y-2">
+          <i class="fa-solid fa-pen-nib text-gold-champagne text-xl"></i>
+          <div class="font-display font-semibold text-white text-sm">Logo Craft</div>
+        </div>
+        <div class="vfx-border p-6 rounded-2xl border border-gold-muted bg-charcoal hover:border-gold transition text-center space-y-2">
+          <i class="fa-solid fa-bolt text-gold-champagne text-xl"></i>
+          <div class="font-display font-semibold text-white text-sm">Poster Art</div>
+        </div>
+        <div class="vfx-border p-6 rounded-2xl border border-gold-muted bg-charcoal hover:border-gold transition text-center space-y-2">
+          <i class="fa-solid fa-sliders text-gold-champagne text-xl"></i>
+          <div class="font-display font-semibold text-white text-sm">Color Grading</div>
+        </div>
+        <div class="vfx-border p-6 rounded-2xl border border-gold-muted bg-charcoal hover:border-gold transition text-center space-y-2">
+          <i class="fa-solid fa-font text-gold-champagne text-xl"></i>
+          <div class="font-display font-semibold text-white text-sm">Typography</div>
+        </div>
+        <div class="vfx-border p-6 rounded-2xl border border-gold-muted bg-charcoal hover:border-gold transition text-center space-y-2">
+          <i class="fa-solid fa-print text-gold-champagne text-xl"></i>
+          <div class="font-display font-semibold text-white text-sm">Print Ready</div>
+        </div>
+        <div class="vfx-border p-6 rounded-2xl border border-gold-muted bg-charcoal hover:border-gold transition text-center space-y-2">
+          <i class="fa-solid fa-gauge-high text-gold-champagne text-xl"></i>
+          <div class="font-display font-semibold text-white text-sm">Fast Turnaround</div>
+        </div>
+        <div class="vfx-border p-6 rounded-2xl border border-gold-muted bg-charcoal hover:border-gold transition text-center space-y-2">
+          <i class="fa-solid fa-cube text-gold-champagne text-xl"></i>
+          <div class="font-display font-semibold text-white text-sm">3D Mockups</div>
+        </div>
+        <div class="vfx-border p-6 rounded-2xl border border-gold-muted bg-charcoal hover:border-gold transition text-center space-y-2">
+          <i class="fa-solid fa-compass-drafting text-gold-champagne text-xl"></i>
+          <div class="font-display font-semibold text-white text-sm">Creative Direction</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Client Testimonial & Metrics Split -->
+    <section class="py-20 border-t border-white/10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <!-- Left Stylized Poster Showcase Frame -->
+        <div class="lg:col-span-5 reveal">
+          <div class="vfx-border mx-auto max-w-sm rounded-3xl border border-gold/40 bg-gradient-to-br from-[#1f1705] via-charcoal to-black p-8 shadow-[0_25px_60px_rgba(212,175,55,0.18)]">
+            <div class="aspect-[4/5] rounded-2xl border border-gold/30 bg-black flex flex-col items-center justify-center p-6 text-center relative overflow-hidden">
+              <div class="font-display text-7xl font-black text-gold-gradient">M</div>
+              <div class="text-xs tracking-[0.35em] text-gold-champagne uppercase mt-2">BK Designing</div>
+              <div class="mt-4 px-3 py-1 rounded-full bg-gold/10 border border-gold/30 text-[10px] text-gold-champagne">Signature Poster Edition</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Quote & Metrics -->
+        <div class="lg:col-span-7 space-y-8 reveal">
+          <blockquote class="font-display text-2xl sm:text-4xl font-medium text-white leading-snug">
+            “Mithran brings unmatched energy and visual precision to every brief. Our posters and banners looked genuinely world-class.”
+          </blockquote>
+          <div class="text-sm text-gray-400">
+            <strong class="text-white">Client Review</strong> • Institutional & Brand Partner
+          </div>
+          <div class="grid grid-cols-3 gap-6 pt-6 border-t border-white/10">
+            <div>
+              <div class="font-display text-3xl sm:text-4xl font-bold text-gold-gradient">&lt;48h</div>
+              <div class="text-xs text-gray-400 mt-1">Avg Turnaround</div>
+            </div>
+            <div>
+              <div id="testi-proj-count" class="font-display text-3xl sm:text-4xl font-bold text-white">20+</div>
+              <div class="text-xs text-gray-400 mt-1">Featured Works</div>
+            </div>
+            <div>
+              <div class="font-display text-3xl sm:text-4xl font-bold text-white">5.0</div>
+              <div class="text-xs text-gray-400 mt-1">Client Rating</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. Rich Metallic Gold CTA Banner & Contact Section -->
+    <section id="contact" class="pt-16">
+      <!-- Metallic Gold CTA Banner -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="rounded-3xl bg-gradient-to-r from-[#8C6D1F] via-[#D4AF37] to-[#F5D061] p-10 sm:p-16 text-center text-black shadow-[0_0_60px_rgba(212,175,55,0.28)]">
+          <h2 class="font-display text-3xl sm:text-5xl font-bold tracking-tight">Ready to make your brand unforgettable?</h2>
+          <p class="mt-4 text-black/80 max-w-xl mx-auto text-sm sm:text-base font-medium">Send your brief directly to Mithran B — real-time backed inquiry form & instant WhatsApp connect.</p>
+          <a href="#inquiry-form-box" class="magnetic mt-8 inline-flex items-center gap-3 px-8 py-4 rounded-full bg-black text-white hover:bg-neutral-900 font-semibold text-sm transition shadow-xl">
+            <span>Start a project</span>
+            <i class="fa-solid fa-arrow-right text-gold-champagne"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Contact Details & Real-Time Firestore Form -->
+      <div id="inquiry-form-box" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 grid grid-cols-1 lg:grid-cols-12 gap-12">
+        <div class="lg:col-span-5 space-y-6">
+          <!-- Live IST Clock Ticker -->
+          <div class="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-white/5 border border-gold-muted text-xs text-gray-300">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span>Coimbatore, IN</span>
+            <span class="text-gold-champagne font-mono" id="live-ist-clock">--:--:-- IST</span>
+          </div>
+
+          <h3 class="font-display text-3xl font-bold text-white">Direct Contact</h3>
+
+          <div class="space-y-4">
+            <a href="mailto:balamithran222@gmail.com" class="vfx-border flex items-center gap-4 p-4 rounded-2xl border border-gold-muted bg-charcoal hover:border-gold transition">
+              <div class="w-11 h-11 rounded-xl bg-gold/15 text-gold-champagne flex items-center justify-center"><i class="fa-regular fa-envelope"></i></div>
+              <div class="min-w-0">
+                <div class="text-[11px] text-gray-400 uppercase tracking-wider">Email</div>
+                <div class="text-sm font-medium text-white truncate">balamithran222@gmail.com</div>
+              </div>
+            </a>
+
+            <div class="vfx-border flex items-center justify-between gap-3 p-4 rounded-2xl border border-gold-muted bg-charcoal hover:border-gold transition">
+              <div class="flex items-center gap-4">
+                <div class="w-11 h-11 rounded-xl bg-gold/15 text-gold-champagne flex items-center justify-center"><i class="fa-brands fa-whatsapp text-lg"></i></div>
+                <div>
+                  <div class="text-[11px] text-gray-400 uppercase tracking-wider">Phone / WhatsApp</div>
+                  <div class="text-sm font-medium text-white">+91 78457 85474</div>
+                </div>
+              </div>
+              <a href="https://wa.me/917845785474" target="_blank" rel="noopener noreferrer" class="magnetic px-3.5 py-2 rounded-full bg-gold text-black hover:bg-gold-champagne text-xs font-semibold transition shrink-0">Chat</a>
+            </div>
+
+            <a href="https://in.linkedin.com/in/mithran-b-496b68426" target="_blank" rel="noopener noreferrer" class="vfx-border flex items-center gap-4 p-4 rounded-2xl border border-gold-muted bg-charcoal hover:border-gold transition">
+              <div class="w-11 h-11 rounded-xl bg-gold/15 text-gold-champagne flex items-center justify-center"><i class="fa-brands fa-linkedin-in"></i></div>
+              <div class="min-w-0">
+                <div class="text-[11px] text-gray-400 uppercase tracking-wider">LinkedIn</div>
+                <div class="text-sm font-medium text-white truncate">linkedin.com/in/mithran-b-496b68426</div>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <!-- Working Contact Form -->
+        <div class="lg:col-span-7">
+          <form id="contact-form" class="vfx-border p-6 sm:p-8 rounded-3xl border border-gold-muted bg-charcoal space-y-5">
+            <h4 class="font-display text-xl font-bold text-white">Send a Project Brief</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <input type="text" id="contact-name" required placeholder="Your Name" class="px-4 py-3 rounded-xl bg-black/70 border border-white/10 focus:border-gold focus:outline-none text-white text-sm" />
+              <input type="email" id="contact-email" required placeholder="Email Address" class="px-4 py-3 rounded-xl bg-black/70 border border-white/10 focus:border-gold focus:outline-none text-white text-sm" />
+            </div>
+            <select id="contact-type" class="w-full px-4 py-3 rounded-xl bg-[#0e0e0e] border border-white/10 focus:border-gold focus:outline-none text-white text-sm">
+              <option value="Brand & Logos">Brand & Logos</option>
+              <option value="Sports & Posters">Sports & Posters</option>
+              <option value="Events & Banners">Events & Banners</option>
+              <option value="Templates & Print">Templates & Print</option>
+            </select>
+            <textarea id="contact-message" rows="4" required placeholder="Tell Mithran about your project idea, timeline, and style..." class="w-full px-4 py-3 rounded-xl bg-black/70 border border-white/10 focus:border-gold focus:outline-none text-white text-sm resize-none"></textarea>
+            <button type="submit" id="contact-submit-btn" class="magnetic w-full py-3.5 rounded-full bg-gradient-to-r from-gold-dark via-gold to-gold-champagne text-black font-bold text-sm hover:brightness-110 transition flex items-center justify-center gap-2">
+              <i class="fa-regular fa-paper-plane"></i>
+              <span>Send Inquiry</span>
+            </button>
+            <div id="contact-success" class="hidden p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-sm">
+              <i class="fa-solid fa-circle-check mr-2"></i> Inquiry saved live! Mithran B will reply soon.
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Massive Edge-to-Edge Wordmark Footer -->
+  <footer class="border-t border-gold-muted/40 bg-black pt-12 pb-6 relative z-10 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between text-xs text-gray-500 mb-6">
+      <span>© 2026 BK Designing — Mithran B</span>
+      <a href="#hero" class="magnetic text-gold-champagne hover:text-white transition flex items-center gap-1.5">
+        Back to top <i class="fa-solid fa-arrow-up"></i>
+      </a>
+    </div>
+    <div class="w-full text-center font-display font-bold text-[12vw] leading-[0.85] tracking-tighter text-gold-gradient select-none opacity-90">
+      BK DESIGNING
+    </div>
+  </footer>
+
+  <!-- Project Details Modal -->
+  <div id="project-modal" class="fixed inset-0 z-[90] hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md">
+    <div class="relative w-full max-w-2xl rounded-3xl border border-gold/40 bg-charcoal overflow-hidden shadow-2xl">
+      <button id="close-project-modal" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-black/75 hover:bg-gold hover:text-black text-white border border-gold-muted flex items-center justify-center transition">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div id="modal-preview-area" class="w-full h-64 sm:h-80 relative overflow-hidden"></div>
+      <div class="p-6 sm:p-8 space-y-4">
+        <div class="flex items-center justify-between gap-4">
+          <span id="modal-category" class="px-3 py-1 rounded-full bg-gold/15 border border-gold/40 text-gold-champagne text-xs font-semibold"></span>
+          <button id="modal-like-btn" class="flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 hover:bg-gold/20 border border-gold-muted text-sm text-white transition">
+            <i class="fa-solid fa-heart text-gold-bright"></i>
+            <span id="modal-likes-count">0</span>
+          </button>
+        </div>
+        <h3 id="modal-title" class="font-display text-2xl sm:text-3xl font-bold text-white"></h3>
+        <p id="modal-desc" class="text-gray-300 text-sm sm:text-base leading-relaxed"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Secret Admin Dashboard Modal (Opens ONLY via ?admin-Mithran=true) -->
+  <div id="admin-modal" class="fixed inset-0 z-[95] hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md">
+    <div class="relative w-full max-w-4xl max-h-[90vh] flex flex-col rounded-3xl border border-gold/40 bg-charcoal overflow-hidden shadow-[0_0_60px_rgba(212,175,55,0.25)]">
+      <div class="p-5 sm:p-6 border-b border-white/10 flex items-center justify-between bg-obsidian">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gold/20 border border-gold/40 flex items-center justify-center text-gold-champagne">
+            <i class="fa-solid fa-shield-halved"></i>
+          </div>
+          <div>
+            <h3 class="font-display text-lg sm:text-xl font-bold text-white">BK Secret Admin Dashboard</h3>
+            <p class="text-[11px] text-gray-400">Unlocked via <span class="text-gold-champagne font-mono">?admin-Mithran=true</span> • Add, Edit, Delete & Manage Inquiries</p>
+          </div>
+        </div>
+        <button id="close-admin-modal" class="w-9 h-9 rounded-full bg-white/5 hover:bg-gold hover:text-black text-white flex items-center justify-center transition">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="flex border-b border-white/10 bg-obsidian/50 px-6">
+        <button data-admin-tab="projects" class="admin-tab-btn px-4 py-3 text-sm font-medium border-b-2 border-gold text-white">Projects (<span id="admin-projects-count">0</span>)</button>
+        <button data-admin-tab="messages" class="admin-tab-btn px-4 py-3 text-sm font-medium border-b-2 border-transparent text-gray-400 hover:text-white">Inquiries (<span id="admin-messages-count">0</span>)</button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto p-6 space-y-6">
+        <div id="admin-tab-projects" class="space-y-6">
+          <form id="admin-add-project-form" class="p-5 rounded-2xl bg-obsidian border border-gold-muted space-y-4">
+            <div class="flex items-center justify-between">
+              <h4 id="admin-form-heading" class="font-display font-bold text-white text-sm uppercase tracking-wider"><i class="fa-solid fa-plus text-gold mr-1.5"></i> Add New Project</h4>
+              <button type="button" id="admin-cancel-edit-btn" class="hidden text-xs text-gray-400 hover:text-gold-champagne transition">Cancel Edit</button>
+            </div>
+            <input type="hidden" id="edit-proj-id" value="" />
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <input type="text" id="new-proj-title" required placeholder="Project Title" class="px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 focus:border-gold focus:outline-none text-white text-sm" />
+              <select id="new-proj-category" class="px-4 py-2.5 rounded-xl bg-[#111] border border-white/10 focus:border-gold focus:outline-none text-white text-sm">
+                <option value="Branding & Logos">Branding & Logos</option>
+                <option value="Posters & Edits">Posters & Edits</option>
+                <option value="Events & Banners">Events & Banners</option>
+                <option value="Templates & Certificates">Templates & Certificates</option>
+                <option value="Embroidery & Hoop Art">Embroidery & Hoop Art</option>
+                <option value="Wall Art & Decor">Wall Art & Decor</option>
+                <option value="Clay & Miniatures">Clay & Miniatures</option>
+                <option value="Portraits & Sketches">Portraits & Sketches</option>
+              </select>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <input type="text" id="new-proj-metric" placeholder="Key Metric (e.g. 4K, 100%, 2026)" class="px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 focus:border-gold focus:outline-none text-white text-sm" />
+              <input type="text" id="new-proj-image" placeholder="Image Path or URL (e.g. assets/photo.jpg)" class="px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 focus:border-gold focus:outline-none text-white text-sm" />
+            </div>
+            <div class="flex flex-col sm:flex-row sm:items-center gap-4 p-3 rounded-xl bg-white/[0.03] border border-gold-muted/60">
+              <label class="cursor-pointer inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gold/15 hover:bg-gold hover:text-black text-gold-champagne text-xs font-semibold transition shrink-0">
+                <i class="fa-solid fa-upload"></i>
+                <span>Upload Local Image</span>
+                <input type="file" id="new-proj-file" accept="image/*" class="hidden" />
+              </label>
+              <span id="upload-file-status" class="text-[11px] text-gray-400 truncate">No local file selected</span>
+              <img id="new-proj-preview" src="" alt="Preview" class="hidden w-12 h-12 rounded-lg object-cover border border-gold/50 ml-auto" />
+            </div>
+            <textarea id="new-proj-desc" rows="2" required placeholder="Short project description..." class="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 focus:border-gold focus:outline-none text-white text-sm resize-none"></textarea>
+            <button type="submit" id="admin-submit-btn" class="px-6 py-2.5 rounded-full bg-gold hover:bg-gold-champagne text-black text-sm font-bold transition">Publish to Portfolio</button>
+          </form>
+          <div id="admin-projects-list" class="space-y-3"></div>
+        </div>
+
+        <div id="admin-tab-messages" class="hidden space-y-4">
+          <div id="admin-messages-list" class="space-y-3"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Firebase & Motion App Logic -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore, collection, doc, addDoc, updateDoc, deleteDoc,
+      onSnapshot, increment
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const INITIAL_PROJECTS = [
+      // --- Graphic Design & Branding (10 items) ---
+      { title: "BK Designing — Brand Logo", category: "Branding & Logos", metric: "100%", metricLabel: "Vector Identity", description: "Sharp geometric obsidian and metallic gold monogram emblem engineered as the signature visual identity for BK Designing.", styleKey: "bk-logo", likes: 28, imageUrl: "assets/bk logo_2.jpg" },
+      { title: "M2 Creations — Identity Logo", category: "Branding & Logos", metric: "2026", metricLabel: "Brand Mark", description: "Minimalist bold geometric M² monogram engineered for instant brand recall across digital and print surfaces.", styleKey: "m2-logo", likes: 19, imageUrl: "assets/logo m2_2.jpg" },
+      { title: "Virat Kohli — Dynamic Sports Poster", category: "Posters & Edits", metric: "4K", metricLabel: "Poster Artwork", description: "High-energy crimson atmospheric sports manipulation featuring bold VK typography, dramatic lighting VFX, and crisp depth.", styleKey: "virat", likes: 42, imageUrl: "assets/final virat_2.jpg" },
+      { title: "Dharanya — AI Engineer Banner", category: "Events & Banners", metric: "HD", metricLabel: "LinkedIn Hero", description: "Futuristic cyber-tech LinkedIn banner highlighting Python, RAG, LLMs, FastAPI, and Vector Databases.", styleKey: "dharanya", likes: 16, imageUrl: "assets/KL_2.jpg" },
+      { title: "Human Rights Day 2026 Poster", category: "Events & Banners", metric: "2026", metricLabel: "Institutional Poster", description: "Bold awareness poster created for Sri Shakthi Institute of Engineering and Technology.", styleKey: "human-rights", likes: 21, imageUrl: "assets/000_2.jpg" },
+      { title: "International Day of Peace Poster", category: "Events & Banners", metric: "100%", metricLabel: "Editorial Print", description: "Minimalist typography and olive wreath awareness poster designed for Sri Shakthi Institute.", styleKey: "peace", likes: 14, imageUrl: "assets/peace_2.jpg" },
+      { title: "Vinayagar Chathurthi Special Edit", category: "Posters & Edits", metric: "4K", metricLabel: "Festive Composite", description: "Creative festive Tamil greeting manipulation blending rich traditional palettes with modern digital compositing.", styleKey: "vinayagar", likes: 33, imageUrl: "assets/Document_2.jpg" },
+      { title: "Annual Day Certificate of Recognition", category: "Templates & Certificates", metric: "PRINT", metricLabel: "Gold & Green Layout", description: "Formal recognition certificate template crafted for Media Guild Annual Day honors.", styleKey: "certificate", likes: 12, imageUrl: "assets/annual day certificate_2.jpg" },
+      { title: "Birthday Collage Template", category: "Templates & Certificates", metric: "MULTI", metricLabel: "Scrapbook Grid", description: "Multi-frame birthday greeting collage layout with clean cutout zones and layered paper textures.", styleKey: "birthday", likes: 24, imageUrl: "assets/template 1_2.jpg" },
+      { title: "Editorial News Poster", category: "Posters & Edits", metric: "BOLD", metricLabel: "Journalism Layout", description: "Newspaper-style editorial awareness graphic combining stark typography with high-contrast composition.", styleKey: "editorial", likes: 18, imageUrl: "assets/vf_2.jpg" },
+
+      // --- Handcrafted Art, Embroidery & Miniatures (10 items) ---
+      { title: "Siva & Parkavi — Wedding Embroidery Hoop", category: "Embroidery & Hoop Art", metric: "HAND", metricLabel: "Custom Keepsake", description: "Bespoke bridal embroidery hoop featuring 3D silk drape textures, floral knots, pearl borders, and personalized wedding calligraphy.", styleKey: "custom", likes: 31, imageUrl: "assets/1000185444.jpg" },
+      { title: "Lotus Mirror Mosaic Wall Plate", category: "Wall Art & Decor", metric: "3D", metricLabel: "Lippan Art", description: "Hand-sculpted lotus floral relief on deep teal canvas framed with intricate metallic gold rope and mirror mosaic work.", styleKey: "custom", likes: 22, imageUrl: "assets/1000185432.jpg" },
+      { title: "Ruby Pomegranate Beaded Hoop Art", category: "Embroidery & Hoop Art", metric: "BEAD", metricLabel: "Couture Embroidery", description: "Luxurious hand-embroidered ruby pomegranate hoop featuring cascading crystal bead strands and layered satin stitching.", styleKey: "custom", likes: 29, imageUrl: "assets/1000185440.jpg" },
+      { title: "Radha Krishna Lippan Mirror Plate", category: "Wall Art & Decor", metric: "ART", metricLabel: "Traditional Decor", description: "Vibrant hand-painted Radha Krishna illustration surrounded by lotus petals, golden borders, and reflective mirror accents.", styleKey: "custom", likes: 37, imageUrl: "assets/1000185433.jpg" },
+      { title: "Meditating Buddha Clay Sculpture", category: "Clay & Miniatures", metric: "CLAY", metricLabel: "Hand-Sculpted", description: "Serene miniature meditating Buddha figurine crafted by hand in dark matte clay with fine serene detailing.", styleKey: "custom", likes: 25, imageUrl: "assets/1000185438.jpg" },
+      { title: "Dr. B.R. Ambedkar Ballpoint Portrait", category: "Portraits & Sketches", metric: "INK", metricLabel: "Cross-Hatch Sketch", description: "Expressive multi-color ballpoint pen portrait capturing depth, character, and fine cross-hatching shading.", styleKey: "custom", likes: 44, imageUrl: "assets/1000185415.jpg" },
+      { title: "Vintage Blue Door Relief Wall Art", category: "Wall Art & Decor", metric: "3D", metricLabel: "Miniature Facade", description: "Textured 3D brick-and-vine relief wall art showcasing a handcrafted vintage blue doorway and miniature washbasin.", styleKey: "custom", likes: 27, imageUrl: "assets/1000185437.jpg" },
+      { title: "Indian Sweets Miniature Clay Platter", category: "Clay & Miniatures", metric: "MINI", metricLabel: "Polymer Clay", description: "Hyper-detailed miniature Indian festive sweets platter including ladoo, kaju katli, jalebi, and gulab jamun sculpted in clay.", styleKey: "custom", likes: 39, imageUrl: "assets/1000185435.jpg" },
+      { title: "Hand-Painted Clay Pendant Collection", category: "Clay & Miniatures", metric: "SET", metricLabel: "Artisan Jewelry", description: "Collection of custom hand-molded and painted clay charm necklaces featuring moons, hearts, stars, and minimalist motifs.", styleKey: "custom", likes: 20, imageUrl: "assets/1000185439.jpg" },
+      { title: "Floral Mandala Relief Wall Plate", category: "Wall Art & Decor", metric: "GOLD", metricLabel: "Hand-Painted Plate", description: "Ornate radial mandala relief wall plate finished in metallic gold, pastel blues, and vibrant sculpted botanical motifs.", styleKey: "custom", likes: 26, imageUrl: "assets/1000185443.jpg" }
+    ];
+
+    function showToast(msg, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const style = type === 'error' ? 'border-red-500/60 bg-red-950/90 text-red-100' : 'border-gold/50 bg-[#120e04]/95 text-gold-champagne';
+      el.className = `pointer-events-auto px-4 py-3 rounded-xl border ${style} backdrop-blur-md text-xs sm:text-sm shadow-2xl flex items-center gap-2.5 transition-all duration-300`;
+      el.innerHTML = `<i class="fa-solid ${type === 'error' ? 'fa-circle-exclamation' : 'fa-circle-check text-gold-bright'}"></i><span>${msg}</span>`;
+      container.appendChild(el);
+      setTimeout(() => { el.style.opacity = '0'; el.style.transform = 'translateY(10px)'; setTimeout(() => el.remove(), 300); }, 3000);
+    }
+
+    function renderProjectArtwork(proj) {
+      const safePath = proj.imageUrl || '';
+      const escapedTitle = (proj.title || '').replace(/"/g, '&quot;');
+      if (safePath.trim()) {
+        return `
+          <div class="w-full h-full bg-[#0b0904] relative overflow-hidden flex items-center justify-center">
+            <img src="${safePath}" alt="${escapedTitle}" class="w-full h-full object-cover group-hover:scale-105 transition duration-700"
+              onerror="this.style.display='none'; const fb = this.nextElementSibling; if (fb) { fb.classList.remove('hidden'); fb.classList.add('flex'); }" />
+            <div class="hidden absolute inset-0 bg-gradient-to-br from-[#171206] via-[#0a0803] to-black flex-col items-center justify-center p-6 text-center border border-gold/20">
+              <i class="fa-regular fa-image text-4xl text-gold/70 mb-3"></i>
+              <div class="font-display text-sm font-bold text-white">${escapedTitle}</div>
+              <div class="mt-2 px-3 py-1 rounded-full bg-gold/10 border border-gold/40 text-gold-champagne text-[10px] font-mono break-all">${safePath}</div>
+            </div>
+          </div>`;
+      }
+      return `<div class="w-full h-full bg-gradient-to-br from-[#1f1806] to-black flex flex-col items-center justify-center p-6 text-center">
+        <div class="font-display text-6xl font-bold text-gold-gradient">M</div>
+        <div class="text-xs text-gold-champagne mt-2">${proj.category}</div>
+      </div>`;
+    }
+
+    // --- App State ---
+    let projects = [];
+    let messages = [];
+    let currentFilter = 'All';
+    let activeModalProjectId = null;
+    let db = null;
+    let user = null;
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'bk-gold-portfolio';
+    let fallbackMode = false;
+
+    async function initBackend() {
+      try {
+        const firebaseConfig = {
+          apiKey: "AIzaSyCvucp4b8kJvyHomzkO64y3DdxllxYK7O0",
+          authDomain: "bk-designing-mithran.firebaseapp.com",
+          projectId: "bk-designing-mithran",
+          storageBucket: "bk-designing-mithran.firebasestorage.app",
+          messagingSenderId: "177638493428",
+          appId: "1:177638493428:web:ae1bf16e4638bcd2aaa2a1",
+          measurementId: "G-RQBEKGD19C"
+        };
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        db = getFirestore(app);
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+        user = auth.currentUser;
+        if (!user) return;
+
+        const projCol = collection(db, 'artifacts', appId, 'public', 'data', 'bk_gold_projects');
+        onSnapshot(projCol, async (snap) => {
+          if (snap.empty) {
+            for (const p of INITIAL_PROJECTS) {
+              await addDoc(projCol, { ...p, createdAt: Date.now() });
+            }
+            return;
+          }
+          projects = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+          renderAll();
+        }, () => enableFallback());
+
+        const msgCol = collection(db, 'artifacts', appId, 'public', 'data', 'bk_gold_inquiries');
+        onSnapshot(msgCol, (snap) => {
+          messages = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+          renderAdminMessages();
+          document.getElementById('admin-messages-count').textContent = messages.length;
+        }, (e) => console.error(e));
+      } catch {
+        enableFallback();
+      }
+    }
+
+    function enableFallback() {
+      fallbackMode = true;
+      if (!projects.length) projects = INITIAL_PROJECTS.map((p, i) => ({ id: `local-${i}`, ...p }));
+      renderAll();
+    }
+
+    function renderAll() {
+      document.getElementById('projects-loading').classList.add('hidden');
+      renderProjects();
+      renderAdminProjects();
+      renderAdminMessages();
+      const totalLikes = projects.reduce((s, p) => s + (Number(p.likes) || 0), 0);
+      document.getElementById('hero-proj-count').textContent = `${projects.length}+`;
+      document.getElementById('testi-proj-count').textContent = `${projects.length}+`;
+      document.getElementById('hero-likes-count').textContent = totalLikes;
+      document.getElementById('admin-projects-count').textContent = projects.length;
+      document.getElementById('admin-messages-count').textContent = messages.length;
+      bindMagneticElements();
+    }
+
+    function renderProjects() {
+      const container = document.getElementById('projects-list');
+      const filtered = currentFilter === 'All' ? projects : projects.filter(p => p.category === currentFilter);
+      container.innerHTML = filtered.map((p, i) => {
+        const reversed = i % 2 === 1;
+        return `
+          <article class="vfx-border rounded-3xl border border-gold-muted bg-charcoal/80 overflow-hidden grid grid-cols-1 lg:grid-cols-12 group transition hover:border-gold/60">
+            <!-- Info Column -->
+            <div class="lg:col-span-5 p-7 sm:p-10 flex flex-col justify-between gap-6 ${reversed ? 'lg:order-2' : ''}">
+              <div class="space-y-4">
+                <span class="inline-block px-3 py-1 rounded-full bg-gold/10 border border-gold/30 text-gold-champagne text-[11px] font-semibold uppercase tracking-wider">${p.category}</span>
+                <h3 class="font-display text-2xl sm:text-3xl font-bold text-white group-hover:text-gold-champagne transition leading-tight">${p.title}</h3>
+                <p class="text-gray-400 text-sm leading-relaxed">${p.description}</p>
+              </div>
+              <div class="flex items-end justify-between pt-6 border-t border-white/10">
+                <div>
+                  <div class="font-display text-3xl font-bold text-gold-gradient">${p.metric || '100%'}</div>
+                  <div class="text-[11px] text-gray-500 uppercase tracking-wider">${p.metricLabel || 'Craft Quality'}</div>
+                </div>
+                <button onclick="window.likeProject('${p.id}')" class="magnetic flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 hover:bg-gold/20 border border-gold-muted text-xs text-white transition">
+                  <i class="fa-solid fa-heart text-gold-bright"></i>
+                  <span>${p.likes || 0}</span>
+                </button>
+              </div>
+            </div>
+            <!-- Large Visual Showcase Column -->
+            <div class="lg:col-span-7 relative min-h-[290px] sm:min-h-[360px] overflow-hidden cursor-pointer ${reversed ? 'lg:order-1' : ''}" onclick="window.openProjectModal('${p.id}')">
+              ${renderProjectArtwork(p)}
+              <div class="absolute bottom-5 right-5 z-20">
+                <span class="magnetic inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gold text-black font-semibold text-xs shadow-xl group-hover:bg-gold-champagne transition">
+                  View project <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                </span>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    window.likeProject = async (id) => {
+      const target = projects.find(p => p.id === id);
+      if (!target) return;
+      if (fallbackMode || !db || !user) {
+        target.likes = (target.likes || 0) + 1;
+        renderAll();
+        if (activeModalProjectId === id) document.getElementById('modal-likes-count').textContent = target.likes;
+        showToast('Liked! (Preview mode)');
+        return;
+      }
+      try {
+        await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'bk_gold_projects', id), { likes: increment(1) });
+        if (activeModalProjectId === id) document.getElementById('modal-likes-count').textContent = (target.likes || 0) + 1;
+        showToast('Added like to this creation!');
+      } catch {
+        showToast('Could not save like.', 'error');
+      }
+    };
+
+    window.openProjectModal = (id) => {
+      const p = projects.find(x => x.id === id);
+      if (!p) return;
+      activeModalProjectId = id;
+      document.getElementById('modal-preview-area').innerHTML = renderProjectArtwork(p);
+      document.getElementById('modal-category').textContent = p.category;
+      document.getElementById('modal-title').textContent = p.title;
+      document.getElementById('modal-desc').textContent = p.description;
+      document.getElementById('modal-likes-count').textContent = p.likes || 0;
+      const modal = document.getElementById('project-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    };
+
+    document.getElementById('close-project-modal').addEventListener('click', () => {
+      const modal = document.getElementById('project-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      activeModalProjectId = null;
+    });
+
+    document.getElementById('modal-like-btn').addEventListener('click', () => {
+      if (activeModalProjectId) window.likeProject(activeModalProjectId);
+    });
+
+    // Admin Modal (Secret URL parameter ONLY: ?admin-Mithran=true)
+    const adminModal = document.getElementById('admin-modal');
+    const openAdmin = () => { adminModal.classList.remove('hidden'); adminModal.classList.add('flex'); };
+    const closeAdmin = () => { adminModal.classList.add('hidden'); adminModal.classList.remove('flex'); };
+    document.getElementById('close-admin-modal').addEventListener('click', closeAdmin);
+
+    function checkSecretAdminUrl() {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('admin-Mithran') === 'true') {
+        openAdmin();
+        showToast('Secret Admin Dashboard unlocked!');
+      }
+    }
+
+    // Local FileReader image uploader inside Admin Dashboard
+    const fileInput = document.getElementById('new-proj-file');
+    const previewImg = document.getElementById('new-proj-preview');
+    const fileStatus = document.getElementById('upload-file-status');
+    fileInput.addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const dataUrl = ev.target.result;
+        document.getElementById('new-proj-image').value = dataUrl;
+        previewImg.src = dataUrl;
+        previewImg.classList.remove('hidden');
+        fileStatus.textContent = `Loaded: ${file.name}`;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    function resetAdminForm() {
+      document.getElementById('admin-add-project-form').reset();
+      document.getElementById('edit-proj-id').value = '';
+      document.getElementById('admin-form-heading').innerHTML = `<i class="fa-solid fa-plus text-gold mr-1.5"></i> Add New Project`;
+      document.getElementById('admin-submit-btn').textContent = 'Publish to Portfolio';
+      document.getElementById('admin-cancel-edit-btn').classList.add('hidden');
+      previewImg.classList.add('hidden');
+      previewImg.src = '';
+      fileStatus.textContent = 'No local file selected';
+    }
+    document.getElementById('admin-cancel-edit-btn').addEventListener('click', resetAdminForm);
+
+    window.editProject = (id) => {
+      const p = projects.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById('edit-proj-id').value = p.id;
+      document.getElementById('new-proj-title').value = p.title || '';
+      document.getElementById('new-proj-category').value = p.category || 'Branding & Logos';
+      document.getElementById('new-proj-metric').value = p.metric || '';
+      document.getElementById('new-proj-image').value = p.imageUrl || '';
+      document.getElementById('new-proj-desc').value = p.description || '';
+      if (p.imageUrl) {
+        previewImg.src = p.imageUrl;
+        previewImg.classList.remove('hidden');
+      }
+      document.getElementById('admin-form-heading').innerHTML = `<i class="fa-solid fa-pen text-gold mr-1.5"></i> Edit Project`;
+      document.getElementById('admin-submit-btn').textContent = 'Save Changes';
+      document.getElementById('admin-cancel-edit-btn').classList.remove('hidden');
+      document.getElementById('admin-add-project-form').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    };
+
+    function renderAdminProjects() {
+      document.getElementById('admin-projects-list').innerHTML = projects.map(p => `
+        <div class="flex items-center justify-between gap-4 p-3.5 rounded-xl bg-obsidian border border-gold-muted">
+          <div class="flex items-center gap-3 min-w-0">
+            <img src="${p.imageUrl || ''}" alt="" class="w-11 h-11 rounded-lg object-cover border border-gold/40 bg-black shrink-0" onerror="this.style.opacity='0.2'" />
+            <div class="min-w-0">
+              <div class="text-sm font-semibold text-white truncate">${p.title}</div>
+              <div class="text-[11px] text-gray-400 truncate">${p.category} • <span class="text-gold-champagne">${p.likes || 0} likes</span></div>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button onclick="window.editProject('${p.id}')" class="px-3 py-1.5 rounded-full bg-gold/15 hover:bg-gold text-gold-champagne hover:text-black text-xs transition">Edit</button>
+            <button onclick="window.deleteProject('${p.id}')" class="px-3 py-1.5 rounded-full bg-red-500/15 hover:bg-red-600 text-red-300 hover:text-white text-xs transition">Delete</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderAdminMessages() {
+      const box = document.getElementById('admin-messages-list');
+      if (!messages.length) {
+        box.innerHTML = `<div class="text-center py-8 text-gray-500 text-sm">No inquiries yet.</div>`;
+        return;
+      }
+      box.innerHTML = messages.map(m => `
+        <div class="p-4 rounded-xl bg-obsidian border border-gold-muted space-y-1.5">
+          <div class="flex flex-wrap justify-between gap-2 text-sm">
+            <strong class="text-white">${m.name} <span class="text-gray-400 font-normal">&lt;${m.email}&gt;</span></strong>
+            <span class="px-2.5 py-0.5 rounded-full bg-gold/15 text-gold-champagne text-[10px]">${m.projectType}</span>
+          </div>
+          <p class="text-xs sm:text-sm text-gray-300">${m.message}</p>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('admin-add-project-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const editId = document.getElementById('edit-proj-id').value;
+      const projData = {
+        title: document.getElementById('new-proj-title').value.trim(),
+        category: document.getElementById('new-proj-category').value,
+        metric: document.getElementById('new-proj-metric').value.trim() || '100%',
+        metricLabel: 'Featured',
+        imageUrl: document.getElementById('new-proj-image').value.trim(),
+        description: document.getElementById('new-proj-desc').value.trim(),
+        styleKey: 'custom'
+      };
+      try {
+        if (editId) {
+          if (!fallbackMode && db && user) {
+            await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'bk_gold_projects', editId), projData);
+          } else {
+            const idx = projects.findIndex(x => x.id === editId);
+            if (idx > -1) projects[idx] = { ...projects[idx], ...projData };
+            renderAll();
+          }
+          showToast('Project updated!');
+        } else {
+          const newP = { ...projData, likes: 0, createdAt: Date.now() };
+          if (!fallbackMode && db && user) {
+            await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'bk_gold_projects'), newP);
+          } else {
+            projects.unshift({ id: `local-${Date.now()}`, ...newP });
+            renderAll();
+          }
+          showToast('Project published!');
+        }
+        resetAdminForm();
+      } catch {
+        showToast('Failed to save project.', 'error');
+      }
+    });
+
+    window.deleteProject = async (id) => {
+      try {
+        if (!fallbackMode && db && user) {
+          await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'bk_gold_projects', id));
+        } else {
+          projects = projects.filter(p => p.id !== id);
+          renderAll();
+        }
+        showToast('Project deleted.');
+      } catch {
+        showToast('Could not delete.', 'error');
+      }
+    };
+
+    document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.admin-tab-btn').forEach(b => {
+          b.classList.remove('border-gold', 'text-white');
+          b.classList.add('border-transparent', 'text-gray-400');
+        });
+        btn.classList.add('border-gold', 'text-white');
+        btn.classList.remove('border-transparent', 'text-gray-400');
+        const tab = btn.dataset.adminTab;
+        document.getElementById('admin-tab-projects').classList.toggle('hidden', tab !== 'projects');
+        document.getElementById('admin-tab-messages').classList.toggle('hidden', tab !== 'messages');
+      });
+    });
+
+    // --- Keyboard Action Keys ---
+    const toggleVFX = () => {
+      document.body.classList.toggle('vfx-mode');
+      showToast(document.body.classList.contains('vfx-mode') ? 'Gold VFX Overdrive ON' : 'Gold VFX Overdrive OFF');
+    };
+    document.getElementById('toggle-vfx-btn').addEventListener('click', toggleVFX);
+    document.addEventListener('keydown', (e) => {
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
+      const k = e.key.toLowerCase();
+      if (k === '1') document.getElementById('hero').scrollIntoView({ behavior: 'smooth' });
+      if (k === '2') document.getElementById('services').scrollIntoView({ behavior: 'smooth' });
+      if (k === '3') document.getElementById('work').scrollIntoView({ behavior: 'smooth' });
+      if (k === '4') document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+      if (k === 'l') toggleVFX();
+      if (k === 'escape') {
+        closeAdmin();
+        document.getElementById('project-modal').classList.add('hidden');
+        document.getElementById('project-modal').classList.remove('flex');
+      }
+    });
+
+    // --- Live IST Clock ---
+    function updateISTClock() {
+      const el = document.getElementById('live-ist-clock');
+      if (!el) return;
+      el.textContent = new Intl.DateTimeFormat('en-IN', {
+        timeZone: 'Asia/Kolkata',
+        hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true
+      }).format(new Date()) + ' IST';
+    }
+    setInterval(updateISTClock, 1000);
+    updateISTClock();
+
+    // --- Giant Horizontal Scroll ("WHO WE ARE") ---
+    window.addEventListener('scroll', () => {
+      const track = document.getElementById('who-we-are-track');
+      if (!track) return;
+      const rect = track.getBoundingClientRect();
+      const offset = (window.innerHeight - rect.top) * 0.22;
+      track.style.transform = `translateX(${-offset + 120}px)`;
+    }, { passive: true });
+
+    // --- Scroll Reveal ---
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('active'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    // --- Cursor Spotlight & Magnetic Ring ---
+    const glow = document.getElementById('cursor-glow');
+    const ring = document.getElementById('cursor-ring');
+    window.addEventListener('mousemove', (e) => {
+      if (glow) { glow.style.left = `${e.clientX}px`; glow.style.top = `${e.clientY}px`; }
+      if (ring) { ring.style.left = `${e.clientX}px`; ring.style.top = `${e.clientY}px`; }
+    });
+    function bindMagneticElements() {
+      document.querySelectorAll('.magnetic, a, button').forEach(el => {
+        el.addEventListener('mouseenter', () => ring?.classList.add('expanded'));
+        el.addEventListener('mouseleave', () => ring?.classList.remove('expanded'));
+      });
+    }
+
+    // --- Ambient Gold Dust Canvas ---
+    function initDustCanvas() {
+      const canvas = document.getElementById('dust-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let w = canvas.width = window.innerWidth;
+      let h = canvas.height = window.innerHeight;
+      const particles = Array.from({ length: 55 }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: Math.random() * 1.8 + 0.4,
+        vx: (Math.random() - 0.5) * 0.25,
+        vy: -Math.random() * 0.35 - 0.1,
+        a: Math.random() * 0.6 + 0.2
+      }));
+      window.addEventListener('resize', () => { w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; });
+      function loop() {
+        ctx.clearRect(0, 0, w, h);
+        for (const p of particles) {
+          p.x += p.vx; p.y += p.vy;
+          if (p.y < 0) { p.y = h; p.x = Math.random() * w; }
+          if (p.x < 0) p.x = w; if (p.x > w) p.x = 0;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(245, 208, 97, ${p.a})`;
+          ctx.fill();
+        }
+        requestAnimationFrame(loop);
+      }
+      loop();
+    }
+
+    // --- Interactive Gold Sparkles Cursor Trail Engine ---
+    function initSparklesCanvas() {
+      const canvas = document.getElementById('sparkles-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let w = canvas.width = window.innerWidth;
+      let h = canvas.height = window.innerHeight;
+      const palette = ['#FFF7D6', '#F5D061', '#D4AF37', '#B8860B'];
+      const sparkles = [];
+      let lastX = -100, lastY = -100;
+
+      window.addEventListener('resize', () => {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+      });
+
+      function spawnSparkle(x, y, burst = false) {
+        const isStar = Math.random() > (burst ? 0.3 : 0.42);
+        const angle = Math.random() * Math.PI * 2;
+        const speed = burst ? (Math.random() * 4.5 + 1.2) : (Math.random() * 1.6 + 0.3);
+        sparkles.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - (burst ? 0.5 : 0.25),
+          size: isStar ? (Math.random() * 5.5 + 3.5) : (Math.random() * 2.2 + 0.9),
+          color: palette[Math.floor(Math.random() * palette.length)],
+          alpha: 1,
+          decay: burst ? (Math.random() * 0.025 + 0.015) : (Math.random() * 0.03 + 0.018),
+          rotation: Math.random() * Math.PI,
+          vRot: (Math.random() - 0.5) * 0.16,
+          isStar,
+          twinkle: Math.random() * Math.PI * 2
+        });
+      }
+
+      window.addEventListener('mousemove', (e) => {
+        const dist = Math.hypot(e.clientX - lastX, e.clientY - lastY);
+        const overdrive = document.body.classList.contains('vfx-mode');
+        const count = Math.min(overdrive ? 6 : 3, Math.max(1, Math.floor(dist / (overdrive ? 4 : 8))));
+        for (let i = 0; i < count; i++) {
+          spawnSparkle(
+            e.clientX + (Math.random() - 0.5) * 10,
+            e.clientY + (Math.random() - 0.5) * 10,
+            false
+          );
+        }
+        lastX = e.clientX;
+        lastY = e.clientY;
+      });
+
+      window.addEventListener('click', (e) => {
+        const overdrive = document.body.classList.contains('vfx-mode');
+        const burstCount = overdrive ? 24 : 14;
+        for (let i = 0; i < burstCount; i++) {
+          spawnSparkle(e.clientX, e.clientY, true);
+        }
+      });
+
+      function drawFourPointStar(cx, cy, outerR, rot, color, alpha) {
+        const innerR = outerR * 0.26;
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(rot);
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = color;
+        ctx.shadowColor = color;
+        ctx.shadowBlur = 12;
+        ctx.beginPath();
+        for (let i = 0; i < 8; i++) {
+          const r = i % 2 === 0 ? outerR : innerR;
+          const a = (i * Math.PI) / 4;
+          const px = Math.cos(a) * r;
+          const py = Math.sin(a) * r;
+          if (i === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function animateSparkles() {
+        ctx.clearRect(0, 0, w, h);
+        for (let i = sparkles.length - 1; i >= 0; i--) {
+          const s = sparkles[i];
+          s.x += s.vx;
+          s.y += s.vy;
+          s.vy += 0.035; // gentle gravity
+          s.vx *= 0.985; // air drag
+          s.rotation += s.vRot;
+          s.twinkle += 0.25;
+          s.alpha -= s.decay;
+          if (s.alpha <= 0) {
+            sparkles.splice(i, 1);
+            continue;
+          }
+          const twinkleScale = 0.8 + Math.sin(s.twinkle) * 0.25;
+          if (s.isStar) {
+            drawFourPointStar(s.x, s.y, s.size * twinkleScale, s.rotation, s.color, Math.max(0, s.alpha));
+          } else {
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, s.alpha);
+            ctx.fillStyle = s.color;
+            ctx.shadowColor = s.color;
+            ctx.shadowBlur = 8;
+            ctx.beginPath();
+            ctx.arc(s.x, s.y, s.size * twinkleScale, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+        }
+        requestAnimationFrame(animateSparkles);
+      }
+      animateSparkles();
+    }
+
+    // --- Three.js Extruded Multi-Dimensional 3D "M" Emblem ---
+    function init3DLetterM() {
+      const container = document.getElementById('hero-m-canvas');
+      if (!container || typeof THREE === 'undefined') return;
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(42, container.clientWidth / container.clientHeight, 0.1, 100);
+      camera.position.z = 7.2;
+
+      const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+      renderer.setSize(container.clientWidth, container.clientHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      container.appendChild(renderer.domElement);
+
+      // Dramatic Gold Studio Lighting
+      scene.add(new THREE.AmbientLight(0xffffff, 0.45));
+      const keyLight = new THREE.PointLight(0xFFD700, 4.5, 30);
+      keyLight.position.set(4, 4, 6);
+      scene.add(keyLight);
+      const rimLight = new THREE.PointLight(0xD4AF37, 3.5, 30);
+      rimLight.position.set(-5, -3, 4);
+      scene.add(rimLight);
+      const backLight = new THREE.PointLight(0xF5D061, 2.5, 20);
+      backLight.position.set(0, 2, -5);
+      scene.add(backLight);
+
+      const group = new THREE.Group();
+      scene.add(group);
+
+      // Extruded Sharp Geometric "M" Shape
+      const mShape = new THREE.Shape();
+      mShape.moveTo(-1.35, -1.2);
+      mShape.lineTo(-1.35, 1.2);
+      mShape.lineTo(-0.78, 1.2);
+      mShape.lineTo(0, -0.05);
+      mShape.lineTo(0.78, 1.2);
+      mShape.lineTo(1.35, 1.2);
+      mShape.lineTo(1.35, -1.2);
+      mShape.lineTo(0.85, -1.2);
+      mShape.lineTo(0.85, 0.32);
+      mShape.lineTo(0, -0.92);
+      mShape.lineTo(-0.85, 0.32);
+      mShape.lineTo(-0.85, -1.2);
+      mShape.closePath();
+
+      const extrudeSettings = {
+        depth: 0.65,
+        bevelEnabled: true,
+        bevelThickness: 0.08,
+        bevelSize: 0.05,
+        bevelSegments: 3
+      };
+      const mGeo = new THREE.ExtrudeGeometry(mShape, extrudeSettings);
+      mGeo.center();
+
+      // Metallic Obsidian Core Material
+      const mMat = new THREE.MeshStandardMaterial({
+        color: 0x110e06,
+        metalness: 0.94,
+        roughness: 0.16,
+        emissive: 0x3b2c06,
+        emissiveIntensity: 0.45
+      });
+      const mMesh = new THREE.Mesh(mGeo, mMat);
+      group.add(mMesh);
+
+      // Glowing Gold Bevelled Wireframe Edges
+      const edgesGeo = new THREE.EdgesGeometry(mGeo, 18);
+      const edgesMat = new THREE.LineBasicMaterial({ color: 0xFFD700, transparent: true, opacity: 0.9 });
+      const edgesLine = new THREE.LineSegments(edgesGeo, edgesMat);
+      group.add(edgesLine);
+
+      // Orbiting Gold Gyroscopic Rings
+      const ring1 = new THREE.Mesh(
+        new THREE.TorusGeometry(2.2, 0.032, 16, 90),
+        new THREE.MeshStandardMaterial({ color: 0xD4AF37, metalness: 0.95, roughness: 0.1, emissive: 0xB8860B, emissiveIntensity: 0.5 })
+      );
+      ring1.rotation.x = Math.PI / 2.8;
+      group.add(ring1);
+
+      const ring2 = new THREE.Mesh(
+        new THREE.TorusGeometry(2.55, 0.018, 12, 90),
+        new THREE.MeshBasicMaterial({ color: 0xF5D061, transparent: true, opacity: 0.45 })
+      );
+      ring2.rotation.y = Math.PI / 3;
+      ring2.rotation.x = Math.PI / 5;
+      group.add(ring2);
+
+      // Floating Golden Spark Particles
+      const sparkGeo = new THREE.BufferGeometry();
+      const sparkCount = 110;
+      const positions = new Float32Array(sparkCount * 3);
+      for (let i = 0; i < sparkCount * 3; i++) {
+        positions[i] = (Math.random() - 0.5) * 7.5;
+      }
+      sparkGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+      const sparks = new THREE.Points(sparkGeo, new THREE.PointsMaterial({ color: 0xFFD700, size: 0.05, transparent: true, opacity: 0.8 }));
+      scene.add(sparks);
+
+      // Interactive Drag & Mouse Tilt Controls
+      let dragging = false, prevX = 0, prevY = 0;
+      let rotX = 0.18, rotY = -0.3;
+
+      const onDown = (x, y) => { dragging = true; prevX = x; prevY = y; };
+      const onMove = (x, y) => {
+        if (!dragging) return;
+        rotY += (x - prevX) * 0.009;
+        rotX += (y - prevY) * 0.009;
+        prevX = x; prevY = y;
+      };
+      const onUp = () => { dragging = false; };
+
+      container.addEventListener('mousedown', e => onDown(e.clientX, e.clientY));
+      window.addEventListener('mousemove', e => onMove(e.clientX, e.clientY));
+      window.addEventListener('mouseup', onUp);
+      container.addEventListener('touchstart', e => onDown(e.touches[0].clientX, e.touches[0].clientY));
+      container.addEventListener('touchmove', e => onMove(e.touches[0].clientX, e.touches[0].clientY));
+      container.addEventListener('touchend', onUp);
+
+      window.addEventListener('resize', () => {
+        const w = container.clientWidth, h = container.clientHeight;
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        renderer.setSize(w, h);
+      });
+
+      function animate() {
+        requestAnimationFrame(animate);
+        if (!dragging) rotY += 0.006;
+        group.rotation.y += (rotY - group.rotation.y) * 0.08;
+        group.rotation.x += (rotX - group.rotation.x) * 0.08;
+        ring1.rotation.z -= 0.008;
+        ring2.rotation.z += 0.005;
+        sparks.rotation.y += 0.0015;
+        renderer.render(scene, camera);
+      }
+      animate();
+    }
+
+    window.addEventListener('load', () => {
+      initDustCanvas();
+      initSparklesCanvas();
+      init3DLetterM();
+      initBackend();
+      bindMagneticElements();
+      checkSecretAdminUrl();
+    });
+  </script>
+</body>
+</html>
