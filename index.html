@@ -508,14 +508,14 @@
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         <div class="lg:col-span-4 space-y-5">
           <div class="text-sm font-medium text-neutral-500">
-            Who we are
-          </div>
-          <!-- Mithran B Founder Portrait Card (Clean placeholder — no hardcoded image) -->
+          <!-- Mithran B Founder Portrait Card -->
           <div class="relative w-full max-w-[260px] rounded-2xl overflow-hidden border-2 border-gold shadow-[0_20px_50px_rgba(0,0,0,0.22)] bg-black group">
-            <div class="w-full h-[320px] flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-[#171206] to-black text-white">
+            <img id="mithran-portrait-img" src="mithran.jpg" alt="Mithran B" class="w-full h-[320px] object-cover group-hover:scale-105 transition duration-700"
+              onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden'); this.nextElementSibling.classList.add('flex');" />
+            <div id="mithran-portrait-fallback" class="hidden w-full h-[320px] flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-[#171206] to-black text-white">
               <div class="font-display text-6xl font-bold text-gold-gradient mb-3">M</div>
               <div class="text-sm font-semibold text-white">Mithran B</div>
-              <div class="mt-1 text-[11px] text-gold-champagne/80 uppercase tracking-widest">Portrait Placeholder</div>
+              <div class="mt-1 text-[11px] text-gold-champagne/80 uppercase tracking-widest">Upload via Admin Panel</div>
             </div>
             <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent p-4">
               <div class="font-display font-bold text-white text-sm">Mithran B</div>
@@ -763,6 +763,22 @@
 
       <div class="flex-1 overflow-y-auto p-6 space-y-6">
         <div id="admin-tab-projects" class="space-y-6">
+          <!-- Direct Mithran B Portrait Uploader (No GitHub assets needed) -->
+          <div class="p-4 sm:p-5 rounded-2xl bg-obsidian border border-gold-muted flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-center gap-3.5">
+              <img id="admin-portrait-preview" src="" alt="Mithran B" class="hidden w-12 h-12 rounded-xl object-cover border border-gold/60 shrink-0" />
+              <div>
+                <h4 class="font-display font-bold text-white text-sm"><i class="fa-solid fa-user-tie text-gold mr-1.5"></i> Mithran B Portrait Photo</h4>
+                <p id="admin-portrait-status" class="text-[11px] text-gray-400">Upload directly from your device (auto-compressed &amp; saved live)</p>
+              </div>
+            </div>
+            <label class="cursor-pointer inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full bg-gold hover:bg-gold-champagne text-black text-xs font-bold transition shrink-0">
+              <i class="fa-solid fa-camera"></i>
+              <span>Upload Portrait</span>
+              <input type="file" id="admin-portrait-file" accept="image/*" class="hidden" />
+            </label>
+          </div>
+
           <form id="admin-add-project-form" class="p-5 rounded-2xl bg-obsidian border border-gold-muted space-y-4">
             <div class="flex items-center justify-between">
               <h4 id="admin-form-heading" class="font-display font-bold text-white text-sm uppercase tracking-wider"><i class="fa-solid fa-plus text-gold mr-1.5"></i> Add New Project</h4>
@@ -924,8 +940,35 @@
           renderAdminMessages();
           document.getElementById('admin-messages-count').textContent = messages.length;
         }, (e) => console.error(e));
+
+        // Live sync for Mithran B founder portrait stored in Firestore
+        const profileDoc = doc(db, 'artifacts', appId, 'public', 'data', 'bk_gold_settings', 'profile');
+        onSnapshot(profileDoc, (snap) => {
+          if (snap.exists() && snap.data().portraitUrl) {
+            applyMithranPortrait(snap.data().portraitUrl);
+          }
+        }, () => {});
       } catch {
         enableFallback();
+      }
+    }
+
+    function applyMithranPortrait(url) {
+      if (!url) return;
+      const img = document.getElementById('mithran-portrait-img');
+      const fb = document.getElementById('mithran-portrait-fallback');
+      const adminPrev = document.getElementById('admin-portrait-preview');
+      if (img) {
+        img.src = url;
+        img.style.display = 'block';
+      }
+      if (fb) {
+        fb.classList.add('hidden');
+        fb.classList.remove('flex');
+      }
+      if (adminPrev) {
+        adminPrev.src = url;
+        adminPrev.classList.remove('hidden');
       }
     }
 
@@ -1044,6 +1087,64 @@
         openAdmin();
         showToast('Secret Admin Dashboard unlocked!');
       }
+    }
+
+    // Direct Mithran B Portrait Uploader (compresses & saves to Firestore)
+    const portraitInput = document.getElementById('admin-portrait-file');
+    const portraitStatus = document.getElementById('admin-portrait-status');
+    if (portraitInput) {
+      portraitInput.addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        portraitStatus.textContent = `Compressing ${file.name}...`;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = async () => {
+            const maxDim = 720;
+            let width = img.width;
+            let height = img.height;
+            if (width > maxDim || height > maxDim) {
+              if (width >= height) {
+                height = Math.round((height * maxDim) / width);
+                width = maxDim;
+              } else {
+                width = Math.round((width * maxDim) / height);
+                height = maxDim;
+              }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            canvas.getContext('2d').drawImage(img, 0, 0, width, height);
+            const dataUrl = canvas.toDataURL('image/jpeg', 0.72);
+            applyMithranPortrait(dataUrl);
+            try {
+              if (!fallbackMode && db && user) {
+                const { setDoc } = await import("https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js");
+                await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'bk_gold_settings', 'profile'), {
+                  portraitUrl: dataUrl,
+                  updatedAt: Date.now()
+                }, { merge: true });
+                showToast('Mithran B portrait saved live!');
+              } else {
+                showToast('Portrait updated (preview mode).');
+              }
+              portraitStatus.textContent = `Live: ${file.name}`;
+            } catch (err) {
+              console.error(err);
+              portraitStatus.textContent = 'Could not save portrait.';
+              showToast('Failed to save portrait to Firestore.', 'error');
+            }
+          };
+          img.onerror = () => {
+            portraitStatus.textContent = 'Invalid image file.';
+            showToast('Could not read portrait image.', 'error');
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
     }
 
     // Local FileReader image uploader inside Admin Dashboard
