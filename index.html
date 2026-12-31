@@ -506,24 +506,40 @@
 
       <!-- 2-Column Editorial Bio below Giant Text -->
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        <div class="lg:col-span-4 space-y-5">
-          <div class="text-sm font-medium text-neutral-500">
-          <!-- Mithran B Founder Portrait Card -->
-          <div class="relative w-full max-w-[260px] rounded-2xl overflow-hidden border-2 border-gold shadow-[0_20px_50px_rgba(0,0,0,0.22)] bg-black group">
-            <img id="mithran-portrait-img" src="mithran.jpg" alt="Mithran B" class="w-full h-[320px] object-cover group-hover:scale-105 transition duration-700"
-              onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden'); this.nextElementSibling.classList.add('flex');" />
-            <div id="mithran-portrait-fallback" class="hidden w-full h-[320px] flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-[#171206] to-black text-white">
-              <div class="font-display text-6xl font-bold text-gold-gradient mb-3">M</div>
-              <div class="text-sm font-semibold text-white">Mithran B</div>
-              <div class="mt-1 text-[11px] text-gold-champagne/80 uppercase tracking-widest">Upload via Admin Panel</div>
+        <div class="lg:col-span-5 space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Mithran B Founder Portrait Card -->
+            <div class="relative w-full rounded-2xl overflow-hidden border-2 border-gold shadow-[0_20px_50px_rgba(0,0,0,0.22)] bg-black group">
+              <img id="mithran-portrait-img" src="mithran.jpg" alt="Mithran B" class="w-full h-[290px] object-cover group-hover:scale-105 transition duration-700"
+                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden'); this.nextElementSibling.classList.add('flex');" />
+              <div id="mithran-portrait-fallback" class="hidden w-full h-[290px] flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-[#171206] to-black text-white">
+                <div class="font-display text-5xl font-bold text-gold-gradient mb-3">M</div>
+                <div class="text-sm font-semibold text-white">Mithran B</div>
+                <div class="mt-1 text-[10px] text-gold-champagne/80 uppercase tracking-widest">Upload via Admin Panel</div>
+              </div>
+              <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent p-3.5">
+                <div class="font-display font-bold text-white text-sm">Mithran B</div>
+                <div class="text-[10px] text-gold-champagne tracking-wider uppercase">Founder • BK Designing</div>
+              </div>
             </div>
-            <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent p-4">
-              <div class="font-display font-bold text-white text-sm">Mithran B</div>
-              <div class="text-[11px] text-gold-champagne tracking-wider uppercase">Founder • BK Designing</div>
+
+            <!-- Second Team Member Portrait Card -->
+            <div class="relative w-full rounded-2xl overflow-hidden border-2 border-gold/70 shadow-[0_20px_50px_rgba(0,0,0,0.22)] bg-black group">
+              <img id="member2-portrait-img" src="" alt="Team Member" class="hidden w-full h-[290px] object-cover group-hover:scale-105 transition duration-700"
+                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden'); this.nextElementSibling.classList.add('flex');" />
+              <div id="member2-portrait-fallback" class="flex w-full h-[290px] flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-[#171206] to-black text-white">
+                <div class="font-display text-5xl font-bold text-gold-gradient mb-3">+</div>
+                <div id="member2-fallback-name" class="text-sm font-semibold text-white">Co-Creator</div>
+                <div class="mt-1 text-[10px] text-gold-champagne/80 uppercase tracking-widest">Upload via Admin Panel</div>
+              </div>
+              <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent p-3.5">
+                <div id="member2-name-display" class="font-display font-bold text-white text-sm">Team Member</div>
+                <div id="member2-role-display" class="text-[10px] text-gold-champagne tracking-wider uppercase">Partner • BK Designing</div>
+              </div>
             </div>
           </div>
         </div>
-        <div class="lg:col-span-8 space-y-6">
+        <div class="lg:col-span-7 space-y-6">
           <h3 class="font-display text-3xl sm:text-4xl lg:text-5xl font-semibold text-black leading-[1.15] tracking-tight">
             Every pixel is a decision. Make sure it's the right one.
           </h3>
@@ -779,6 +795,29 @@
             </label>
           </div>
 
+          <!-- Second Team Member Portrait & Info Uploader -->
+          <div class="p-4 sm:p-5 rounded-2xl bg-obsidian border border-gold-muted space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div class="flex items-center gap-3.5">
+                <img id="admin-member2-preview" src="" alt="Team Member" class="hidden w-12 h-12 rounded-xl object-cover border border-gold/60 shrink-0" />
+                <div>
+                  <h4 class="font-display font-bold text-white text-sm"><i class="fa-solid fa-user-plus text-gold mr-1.5"></i> Team Member 2 Portrait Photo</h4>
+                  <p id="admin-member2-status" class="text-[11px] text-gray-400">Upload second member photo (auto-compressed &amp; saved live)</p>
+                </div>
+              </div>
+              <label class="cursor-pointer inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full bg-gold hover:bg-gold-champagne text-black text-xs font-bold transition shrink-0">
+                <i class="fa-solid fa-camera"></i>
+                <span>Upload Member 2</span>
+                <input type="file" id="admin-member2-file" accept="image/*" class="hidden" />
+              </label>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-2 border-t border-white/10">
+              <input type="text" id="admin-member2-name" placeholder="Member Name" class="px-3 py-2 rounded-xl bg-white/5 border border-white/10 focus:border-gold focus:outline-none text-white text-xs" />
+              <input type="text" id="admin-member2-role" placeholder="Role (e.g. Co-Founder • Artist)" class="px-3 py-2 rounded-xl bg-white/5 border border-white/10 focus:border-gold focus:outline-none text-white text-xs" />
+              <button type="button" id="admin-member2-save-info" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-gold hover:text-black text-white text-xs font-semibold transition">Save Name &amp; Role</button>
+            </div>
+          </div>
+
           <form id="admin-add-project-form" class="p-5 rounded-2xl bg-obsidian border border-gold-muted space-y-4">
             <div class="flex items-center justify-between">
               <h4 id="admin-form-heading" class="font-display font-bold text-white text-sm uppercase tracking-wider"><i class="fa-solid fa-plus text-gold mr-1.5"></i> Add New Project</h4>
@@ -891,68 +930,69 @@
             </div>
           </div>`;
       }
-      return `<div class="w-full h-full bg-gradient-to-br from-[#1f1806] to-black flex flex-col items-center justify-center p-6 text-center">
-        <div class="font-display text-6xl font-bold text-gold-gradient">M</div>
-        <div class="text-xs text-gold-champagne mt-2">${proj.category}</div>
-      </div>`;
+      return `
+        <div class="w-full h-full bg-gradient-to-br from-[#171206] via-[#0a0803] to-black flex flex-col items-center justify-center p-6 text-center border border-gold/20">
+          <div class="font-display text-4xl font-bold text-gold-gradient mb-2">M</div>
+          <div class="text-xs text-gold-champagne/80 uppercase tracking-widest">${proj.category || 'BK Designing'}</div>
+        </div>`;
     }
 
-    // --- App State ---
+    let db = null;
+    let auth = null;
+    let user = null;
+    let appId = typeof __app_id !== 'undefined' ? __app_id : 'bk-designing-portfolio';
     let projects = [];
     let messages = [];
     let currentFilter = 'All';
     let activeModalProjectId = null;
-    let db = null;
-    let user = null;
-    const appId = typeof __app_id !== 'undefined' ? __app_id : 'bk-gold-portfolio';
     let fallbackMode = false;
 
     async function initBackend() {
       try {
-        const firebaseConfig = {
-          apiKey: "AIzaSyCvucp4b8kJvyHomzkO64y3DdxllxYK7O0",
-          authDomain: "bk-designing-mithran.firebaseapp.com",
-          projectId: "bk-designing-mithran",
-          storageBucket: "bk-designing-mithran.firebasestorage.app",
-          messagingSenderId: "177638493428",
-          appId: "1:177638493428:web:ae1bf16e4638bcd2aaa2a1",
-          measurementId: "G-RQBEKGD19C"
-        };
+        if (typeof __firebase_config === 'undefined') throw new Error('No Firebase config');
+        const firebaseConfig = JSON.parse(__firebase_config);
         const app = initializeApp(firebaseConfig);
-        const auth = getAuth(app);
+        auth = getAuth(app);
         db = getFirestore(app);
-        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-          await signInWithCustomToken(auth, __initial_auth_token);
-        } else {
-          await signInAnonymously(auth);
-        }
-        user = auth.currentUser;
-        if (!user) return;
 
-        const projCol = collection(db, 'artifacts', appId, 'public', 'data', 'bk_gold_projects');
-        onSnapshot(projCol, async (snap) => {
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          const cred = await signInWithCustomToken(auth, __initial_auth_token);
+          user = cred.user;
+        } else {
+          const cred = await signInAnonymously(auth);
+          user = cred.user;
+        }
+
+        const projectsRef = collection(db, 'artifacts', appId, 'public', 'data', 'bk_gold_projects');
+        onSnapshot(projectsRef, async (snap) => {
           if (snap.empty) {
-            for (const p of INITIAL_PROJECTS) {
-              await addDoc(projCol, { ...p, createdAt: Date.now() });
-            }
-            return;
+            projects = INITIAL_PROJECTS.map((p, i) => ({ id: `local-${i}`, ...p }));
+          } else {
+            projects = snap.docs
+              .map(d => ({ id: d.id, ...d.data() }))
+              .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
           }
-          projects = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
           renderAll();
         }, () => enableFallback());
 
-        const msgCol = collection(db, 'artifacts', appId, 'public', 'data', 'bk_gold_inquiries');
-        onSnapshot(msgCol, (snap) => {
-          messages = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        const inquiriesRef = collection(db, 'artifacts', appId, 'public', 'data', 'bk_gold_inquiries');
+        onSnapshot(inquiriesRef, (snap) => {
+          messages = snap.docs
+            .map(d => ({ id: d.id, ...d.data() }))
+            .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
           renderAdminMessages();
           document.getElementById('admin-messages-count').textContent = messages.length;
-        }, (e) => console.error(e));
+        }, () => {});
 
-        // Live sync for Mithran B founder portrait stored in Firestore
+        // Live sync for Mithran B founder portrait & Member 2 stored in Firestore
         const profileDoc = doc(db, 'artifacts', appId, 'public', 'data', 'bk_gold_settings', 'profile');
         onSnapshot(profileDoc, (snap) => {
-          if (snap.exists() && snap.data().portraitUrl) {
-            applyMithranPortrait(snap.data().portraitUrl);
+          if (snap.exists()) {
+            const data = snap.data();
+            if (data.portraitUrl) applyMithranPortrait(data.portraitUrl);
+            if (data.member2PortraitUrl || data.member2Name || data.member2Role) {
+              applyMember2Profile(data.member2PortraitUrl, data.member2Name, data.member2Role);
+            }
           }
         }, () => {});
       } catch {
@@ -976,6 +1016,41 @@
       if (adminPrev) {
         adminPrev.src = url;
         adminPrev.classList.remove('hidden');
+      }
+    }
+
+    function applyMember2Profile(url, name, role) {
+      if (url) {
+        const img = document.getElementById('member2-portrait-img');
+        const fb = document.getElementById('member2-portrait-fallback');
+        const adminPrev = document.getElementById('admin-member2-preview');
+        if (img) {
+          img.src = url;
+          img.classList.remove('hidden');
+          img.style.display = 'block';
+        }
+        if (fb) {
+          fb.classList.add('hidden');
+          fb.classList.remove('flex');
+        }
+        if (adminPrev) {
+          adminPrev.src = url;
+          adminPrev.classList.remove('hidden');
+        }
+      }
+      if (name) {
+        const nameEl = document.getElementById('member2-name-display');
+        const fbNameEl = document.getElementById('member2-fallback-name');
+        const nameInput = document.getElementById('admin-member2-name');
+        if (nameEl) nameEl.textContent = name;
+        if (fbNameEl) fbNameEl.textContent = name;
+        if (nameInput && !nameInput.value) nameInput.value = name;
+      }
+      if (role) {
+        const roleEl = document.getElementById('member2-role-display');
+        const roleInput = document.getElementById('admin-member2-role');
+        if (roleEl) roleEl.textContent = role;
+        if (roleInput && !roleInput.value) roleInput.value = role;
       }
     }
 
@@ -1164,6 +1239,90 @@
         reader.readAsDataURL(file);
       });
     }
+
+    // Direct Second Team Member Portrait Uploader & Name/Role Saver
+    const member2Input = document.getElementById('admin-member2-file');
+    const member2Status = document.getElementById('admin-member2-status');
+    if (member2Input) {
+      member2Input.addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        member2Status.textContent = `Compressing ${file.name}...`;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = async () => {
+            const maxDim = 720;
+            let width = img.width;
+            let height = img.height;
+            if (width > maxDim || height > maxDim) {
+              if (width >= height) {
+                height = Math.round((height * maxDim) / width);
+                width = maxDim;
+              } else {
+                width = Math.round((width * maxDim) / height);
+                height = maxDim;
+              }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            canvas.getContext('2d').drawImage(img, 0, 0, width, height);
+            const dataUrl = canvas.toDataURL('image/jpeg', 0.72);
+            const name = document.getElementById('admin-member2-name')?.value.trim();
+            const role = document.getElementById('admin-member2-role')?.value.trim();
+            applyMember2Profile(dataUrl, name, role);
+            try {
+              if (!fallbackMode && db && user) {
+                const { setDoc } = await import("https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js");
+                await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'bk_gold_settings', 'profile'), {
+                  member2PortraitUrl: dataUrl,
+                  ...(name ? { member2Name: name } : {}),
+                  ...(role ? { member2Role: role } : {}),
+                  updatedAt: Date.now()
+                }, { merge: true });
+                showToast('Team Member 2 portrait saved live!');
+              } else {
+                showToast('Team Member 2 updated (preview mode).');
+              }
+              member2Status.textContent = `Live: ${file.name}`;
+            } catch (err) {
+              console.error(err);
+              member2Status.textContent = 'Could not save portrait.';
+              showToast('Failed to save Team Member 2 portrait.', 'error');
+            }
+          };
+          img.onerror = () => {
+            member2Status.textContent = 'Invalid image file.';
+            showToast('Could not read image.', 'error');
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    document.getElementById('admin-member2-save-info')?.addEventListener('click', async () => {
+      const name = document.getElementById('admin-member2-name')?.value.trim() || 'Team Member';
+      const role = document.getElementById('admin-member2-role')?.value.trim() || 'Partner • BK Designing';
+      applyMember2Profile(null, name, role);
+      try {
+        if (!fallbackMode && db && user) {
+          const { setDoc } = await import("https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js");
+          await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'bk_gold_settings', 'profile'), {
+            member2Name: name,
+            member2Role: role,
+            updatedAt: Date.now()
+          }, { merge: true });
+          showToast('Team Member 2 details saved live!');
+        } else {
+          showToast('Team Member 2 details updated (preview mode).');
+        }
+      } catch (err) {
+        console.error(err);
+        showToast('Failed to save details.', 'error');
+      }
+    });
 
     // Local FileReader image uploader inside Admin Dashboard
     const fileInput = document.getElementById('new-proj-file');
