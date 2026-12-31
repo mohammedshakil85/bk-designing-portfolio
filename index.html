@@ -1014,13 +1014,15 @@
 
         const projectsRef = collection(db, 'artifacts', appId, 'public', 'data', 'bk_gold_projects');
         onSnapshot(projectsRef, async (snap) => {
-          if (snap.empty) {
-            projects = INITIAL_PROJECTS.map((p, i) => ({ id: `local-${i}`, ...p }));
-          } else {
-            projects = snap.docs
-              .map(d => ({ id: d.id, ...d.data() }))
-              .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-          }
+          const remoteProjects = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+          const remoteIds = new Set(remoteProjects.map(p => p.id));
+          const remoteTitles = new Set(remoteProjects.map(p => (p.title || '').trim().toLowerCase()));
+          const missingDefaults = INITIAL_PROJECTS
+            .map((p, i) => ({ id: `local-${i}`, ...p }))
+            .filter(p => !remoteIds.has(p.id) && !remoteTitles.has((p.title || '').trim().toLowerCase()));
+
+          projects = [...remoteProjects, ...missingDefaults]
+            .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
           renderAll();
         }, () => enableFallback());
 
