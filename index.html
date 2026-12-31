@@ -875,7 +875,7 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
     import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
     import {
-      getFirestore, collection, doc, addDoc, updateDoc, deleteDoc,
+      getFirestore, collection, doc, addDoc, setDoc, updateDoc, deleteDoc,
       onSnapshot, increment
     } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
@@ -1683,7 +1683,11 @@
       try {
         if (editId) {
           if (!fallbackMode && db && user) {
-            await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'bk_gold_projects', editId), projData);
+            await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'bk_gold_projects', editId), {
+              ...projData,
+              likes: projects.find(x => x.id === editId)?.likes || 0,
+              createdAt: projects.find(x => x.id === editId)?.createdAt || Date.now()
+            }, { merge: true });
           } else {
             const idx = projects.findIndex(x => x.id === editId);
             if (idx > -1) projects[idx] = { ...projects[idx], ...projData };
